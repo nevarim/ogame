@@ -1,0 +1,4 @@
+POST /login
+GET /metadata (truppe)
+GET /metadata (risorse)
+GET /player

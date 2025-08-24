@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="astral" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#191970"/>
+      <stop offset="100%" style="stop-color:#000080"/>
+    </linearGradient>
+    <filter id="starGlow">
+      <feGaussianBlur stdDeviation="5" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#starGlow)">
+    <circle cx="256" cy="256" r="180" fill="url(#astral)"/>
+    <path d="M256 106 L276 236 L406 256 L276 276 L256 406 L236 276 L106 256 L236 236 Z" fill="#FFD700" opacity="0.8"/>
+    <circle cx="200" cy="200" r="10" fill="#FFFFFF" opacity="0.8"/>
+    <circle cx="300" cy="220" r="8" fill="#FFFFFF" opacity="0.8"/>
+    <circle cx="250" cy="180" r="6" fill="#FFFFFF" opacity="0.8"/>
+    <circle cx="280" cy="300" r="7" fill="#FFFFFF" opacity="0.8"/>
+    <circle cx="180" cy="280" r="5" fill="#FFFFFF" opacity="0.8"/>
+  </g>
+</svg>

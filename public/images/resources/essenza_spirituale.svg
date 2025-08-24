@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Sfondo circolare con effetto luminoso -->
+  <defs>
+    <radialGradient id="glowGradient" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
+      <stop offset="0%" style="stop-color:#E6E6FA;stop-opacity:0.8"/>
+      <stop offset="100%" style="stop-color:#9370DB;stop-opacity:0.2"/>
+    </radialGradient>
+  </defs>
+  
+  <!-- Cerchio di base con effetto luminoso -->
+  <circle cx="100" cy="100" r="80" fill="url(#glowGradient)" filter="url(#glow)"/>
+  
+  <!-- Filtro per effetto luminoso -->
+  <defs>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Spirali energetiche -->
+  <path d="M100,30 Q130,70 100,110 T100,190" 
+        fill="none" stroke="#B19CD9" stroke-width="3" 
+        filter="url(#glow)"/>
+  <path d="M70,30 Q100,70 70,110 T70,190" 
+        fill="none" stroke="#9370DB" stroke-width="3" 
+        filter="url(#glow)"/>
+  <path d="M130,30 Q160,70 130,110 T130,190" 
+        fill="none" stroke="#8A2BE2" stroke-width="3" 
+        filter="url(#glow)"/>
+  
+  <!-- Particelle spirituali -->
+  <g fill="#E6E6FA" filter="url(#glow)">
+    <circle cx="80" cy="60" r="3"/>
+    <circle cx="120" cy="80" r="2"/>
+    <circle cx="90" cy="100" r="4"/>
+    <circle cx="110" cy="120" r="3"/>
+    <circle cx="100" cy="140" r="2"/>
+  </g>
+</svg>

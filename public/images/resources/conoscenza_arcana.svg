@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Definizione effetti -->
+  <defs>
+    <linearGradient id="bookGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4B0082;stop-opacity:1"/>
+      <stop offset="50%" style="stop-color:#800080;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#8B008B;stop-opacity:1"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Libro principale -->
+  <path d="M60,60 L140,60 L140,140 L60,140 Z"
+        fill="url(#bookGradient)"
+        stroke="#483D8B"
+        stroke-width="3"/>
+
+  <!-- Pagine del libro -->
+  <path d="M65,65 L135,65 L135,135 L65,135 Z"
+        fill="#F8F8FF"
+        stroke="#E6E6FA"
+        stroke-width="1"/>
+
+  <!-- Rune sulle pagine -->
+  <g stroke="#4B0082" stroke-width="1">
+    <line x1="75" y1="80" x2="125" y2="80"/>
+    <line x1="75" y1="90" x2="115" y2="90"/>
+    <line x1="75" y1="100" x2="120" y2="100"/>
+    <line x1="75" y1="110" x2="110" y2="110"/>
+    <line x1="75" y1="120" x2="125" y2="120"/>
+  </g>
+
+  <!-- Simboli magici -->
+  <g fill="#9370DB" filter="url(#glow)">
+    <circle cx="100" cy="75" r="3"/>
+    <path d="M95,95 L105,95 L100,105 Z"/>
+    <rect x="97" y="115" width="6" height="6"/>
+  </g>
+
+  <!-- Aura magica -->
+  <path d="M60,60 L140,60 L140,140 L60,140 Z"
+        fill="none"
+        stroke="#9370DB"
+        stroke-width="1"
+        opacity="0.5"
+        filter="url(#glow)"/>
+
+  <!-- Particelle di conoscenza -->
+  <g fill="#E6E6FA" filter="url(#glow)">
+    <circle cx="70" cy="70" r="2"/>
+    <circle cx="130" cy="70" r="2"/>
+    <circle cx="70" cy="130" r="2"/>
+    <circle cx="130" cy="130" r="2"/>
+  </g>
+</svg>

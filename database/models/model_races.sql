@@ -1,0 +1,14 @@
+-- Tabella delle razze
+CREATE TABLE IF NOT EXISTS races (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(50) NOT NULL,
+  code VARCHAR(50) NOT NULL UNIQUE,
+  description TEXT NOT NULL,
+  playable BOOLEAN DEFAULT true,
+  traits JSON NOT NULL,
+  resourceModifiers JSON,
+  combatModifiers JSON,
+  status VARCHAR(20) DEFAULT 'active',
+  createdAt DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updatedAt DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);

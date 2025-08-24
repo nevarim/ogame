@@ -1,0 +1,354 @@
+:root {
+  --card-background: #2a1810;
+  --card-border: #8b7355;
+  --card-hover-glow: #ffd700;
+  --card-shadow: rgba(0, 0, 0, 0.5);
+  --card-highlight: rgba(255, 255, 255, 0.1);
+  --card-ornament: rgba(255, 215, 0, 0.15);
+}
+
+.game-container {
+  background-color: #1a1a1a;
+  min-height: 100vh;
+  width: 100%;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.main-container {
+  display: flex;
+  flex-direction: row;
+  flex: 1;
+  min-height: calc(100vh - 80px);
+}
+
+.medieval-theme {
+  font-family: 'Cinzel', serif;
+  color: #e0d5c1;
+}
+
+.game-header {
+  text-align: center;
+  padding: 20px;
+}
+
+.game-header h1 {
+  font-size: 2.5em;
+  color: #ffd700;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.resources-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+  padding: 15px;
+  background: rgba(43, 43, 43, 0.8);
+  border-radius: 8px;
+}
+
+.resource {
+  position: relative;
+  padding: 15px 25px;
+  background: var(--card-background);
+  border: 2px solid var(--card-border);
+  border-radius: 8px;
+  box-shadow: 
+    0 0 0 1px var(--card-highlight),
+    inset 0 0 20px var(--card-shadow),
+    0 5px 15px var(--card-shadow);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40"><path d="M0 0h40v40H0z" fill="none"/><path d="M0 0l40 40M40 0L0 40" stroke="rgba(255,215,0,0.05)" stroke-width="1"/></svg>');
+}
+
+.resource::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border: 2px solid var(--card-ornament);
+  border-radius: 10px;
+  pointer-events: none;
+  background: linear-gradient(45deg, transparent 40%, var(--card-highlight) 45%, transparent 50%, var(--card-highlight) 55%, transparent 60%);
+  background-size: 300% 300%;
+  animation: borderShine 4s linear infinite;
+}
+
+.resource::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    linear-gradient(135deg, var(--card-highlight) 0%, transparent 100%),
+    url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><path d="M0,0 L20,20 M20,0 L0,20" stroke="rgba(255,215,0,0.03)" stroke-width="0.5"/></svg>');
+  border-radius: 6px;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+@keyframes borderShine {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 300% 300%; }
+}
+
+.resource:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 
+    0 0 20px rgba(255, 215, 0, 0.3),
+    inset 0 0 25px var(--card-shadow),
+    0 8px 20px var(--card-shadow);
+  border-color: var(--card-hover-glow);
+  background-color: rgba(42, 24, 16, 0.95);
+}
+
+@keyframes resourcePulse {
+  0% { box-shadow: 0 0 0 1px var(--card-highlight), inset 0 0 20px var(--card-shadow), 0 5px 15px var(--card-shadow); }
+  50% { box-shadow: 0 0 10px var(--card-ornament), inset 0 0 25px var(--card-shadow), 0 8px 20px var(--card-shadow); }
+  100% { box-shadow: 0 0 0 1px var(--card-highlight), inset 0 0 20px var(--card-shadow), 0 5px 15px var(--card-shadow); }
+}
+
+.resource {
+  animation: resourcePulse 3s infinite ease-in-out;
+}
+
+.resource span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  color: #fff;
+  position: relative;
+}
+
+.resource span::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 120%;
+  left: 50%;
+  transform: translateX(-50%) scale(0.95);
+  padding: 15px 25px;
+  background: var(--card-background);
+  border: 2px solid var(--card-hover-glow);
+  border-radius: 12px;
+  color: var(--card-hover-glow);
+  font-family: 'MedievalSharp', cursive;
+  font-size: 1em;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 
+    0 0 25px rgba(255, 215, 0, 0.4),
+    inset 0 0 20px var(--card-shadow);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+  z-index: 1000;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(42, 24, 16, 0.95) 0%, rgba(42, 24, 16, 0.85) 100%);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  letter-spacing: 1px;
+}
+
+.resource:hover span::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) scale(1.02);
+  bottom: 135%;
+  animation: tooltipGlow 2s infinite alternate, tooltipFloat 3s ease-in-out infinite;
+}
+
+@keyframes tooltipGlow {
+  from { box-shadow: 0 0 25px rgba(255, 215, 0, 0.4), inset 0 0 20px var(--card-shadow); }
+  to { box-shadow: 0 0 35px rgba(255, 215, 0, 0.5), inset 0 0 25px var(--card-shadow); }
+}
+
+@keyframes tooltipFloat {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-5px); }
+}
+
+.resource-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.game-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 20px;
+  background: linear-gradient(to right, var(--card-background), rgba(42, 24, 16, 0.95));
+  border: 2px solid var(--card-border);
+  border-radius: 12px;
+  box-shadow: 
+    2px 0 15px rgba(0, 0, 0, 0.4),
+    inset -5px 0 15px rgba(0, 0, 0, 0.3);
+  width: 280px;
+  height: calc(100% - 40px);
+  margin: 20px;
+  z-index: 100;
+  position: relative;
+  overflow: hidden;
+}
+
+.game-navigation::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    linear-gradient(135deg, var(--card-highlight) 0%, transparent 100%),
+    url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><path d="M0,0 L20,20 M20,0 L0,20" stroke="rgba(255,215,0,0.03)" stroke-width="0.5"/></svg>');
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.nav-button {
+  padding: 12px 20px;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--card-border);
+  border-radius: 6px;
+  color: #e0d5c1;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  font-family: 'Cinzel', serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  width: 100%;
+  text-align: left;
+  font-size: 0.95em;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-button:hover,
+.nav-button.active {
+  background: rgba(255, 215, 0, 0.1);
+  border-color: var(--card-hover-glow);
+  box-shadow: 
+    0 0 15px rgba(255, 215, 0, 0.2),
+    inset 0 0 10px rgba(255, 215, 0, 0.1);
+  color: var(--card-hover-glow);
+  transform: translateX(8px);
+}
+
+.nav-button::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent 40%, var(--card-highlight) 45%, transparent 50%, var(--card-highlight) 55%, transparent 60%);
+  background-size: 300% 300%;
+  animation: buttonShine 4s linear infinite;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.nav-button:hover::after {
+  opacity: 1;
+}
+
+@keyframes buttonShine {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 300% 300%; }
+}
+
+.nav-button::before {
+  content: '';
+  position: absolute;
+  left: -2px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 0;
+  background: var(--card-hover-glow);
+  transition: height 0.3s ease;
+}
+
+.nav-button:hover::before,
+.nav-button.active::before {
+  height: 80%;
+}
+
+.main-content {
+  flex: 1 1 auto;
+  padding: 20px;
+  overflow-y: auto;
+  background: var(--card-background);
+  box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.3);
+  position: relative;
+  height: 100%;
+  width: calc(100% - 320px);
+}
+
+.main-content::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border: 2px solid var(--card-ornament);
+  border-radius: 14px;
+  pointer-events: none;
+  background: linear-gradient(45deg, transparent 40%, var(--card-highlight) 45%, transparent 50%, var(--card-highlight) 55%, transparent 60%);
+  background-size: 300% 300%;
+  animation: contentBorderShine 6s linear infinite;
+}
+
+.main-content::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: 
+    linear-gradient(135deg, var(--card-highlight) 0%, transparent 100%),
+    url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30"><path d="M0,0 L30,30 M30,0 L0,30" stroke="rgba(255,215,0,0.03)" stroke-width="0.5"/></svg>');
+  border-radius: 10px;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+@keyframes contentBorderShine {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 300% 300%; }
+}
+
+.loading-message,
+.error-message {
+  padding: 15px;
+  border-radius: 6px;
+  text-align: center;
+  margin: 20px 0;
+}
+
+.loading-message {
+  background: rgba(255, 215, 0, 0.1);
+  border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+.error-message {
+  background: rgba(255, 0, 0, 0.1);
+  border: 1px solid rgba(255, 0, 0, 0.3);
+  color: #ff6b6b;
+}

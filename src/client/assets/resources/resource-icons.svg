@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <!-- Legname Incantato -->
+  <symbol id="legname_incantato" viewBox="0 0 24 24">
+    <path d="M12 2L8 6H3L6 11L3 16H8L12 20L16 16H21L18 11L21 6H16L12 2Z" fill="#8b5e3c"/>
+    <path d="M12 4L9 7H5L7.5 11L5 15H9L12 18L15 15H19L16.5 11L19 7H15L12 4Z" fill="#c19a6b"/>
+    <circle cx="12" cy="11" r="3" fill="#4a2f1d"/>
+  </symbol>
+
+  <!-- Minerale Runico -->
+  <symbol id="minerale_runico" viewBox="0 0 24 24">
+    <path d="M12 2L4 8V16L12 22L20 16V8L12 2Z" fill="#6b7c93"/>
+    <path d="M12 4L6 9V15L12 20L18 15V9L12 4Z" fill="#8e9baa"/>
+    <path d="M12 7L8 10V14L12 17L16 14V10L12 7Z" fill="#a4b0c4"/>
+    <path d="M10 11L12 9L14 11L12 13L10 11Z" fill="#6b7c93"/>
+  </symbol>
+
+  <!-- Cristalli Magici -->
+  <symbol id="cristalli_magici" viewBox="0 0 24 24">
+    <path d="M12 2L6 8L6 16L12 22L18 16L18 8L12 2Z" fill="#9c27b0"/>
+    <path d="M12 4L8 8L8 16L12 20L16 16L16 8L12 4Z" fill="#ba68c8"/>
+    <path d="M12 8L10 10L10 14L12 16L14 14L14 10L12 8Z" fill="#e1bee7"/>
+    <circle cx="12" cy="12" r="2" fill="#4a148c"/>
+  </symbol>
+
+  <!-- Monete Oro -->
+  <symbol id="monete_oro" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="10" fill="#ffd700"/>
+    <circle cx="12" cy="12" r="8" fill="#ffeb3b"/>
+    <circle cx="12" cy="12" r="6" fill="#ffd700"/>
+    <path d="M12 8V16M8 12H16" stroke="#b7950b" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+</svg>

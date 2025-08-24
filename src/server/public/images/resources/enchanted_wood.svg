@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="wood" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8B4513"/>
+      <stop offset="100%" style="stop-color:#654321"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="5" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#glow)">
+    <path d="M256 50 L356 150 L356 400 L156 400 L156 150 Z" fill="url(#wood)"/>
+    <path d="M256 100 L306 150 L306 350 L206 350 L206 150 Z" fill="#A0522D" opacity="0.7"/>
+    <circle cx="256" cy="200" r="30" fill="#90EE90" opacity="0.8"/>
+    <path d="M236 170 Q256 140 276 170" stroke="#228B22" stroke-width="4" fill="none"/>
+  </g>
+</svg>

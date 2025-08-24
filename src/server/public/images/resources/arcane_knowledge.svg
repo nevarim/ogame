@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="book" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4B0082"/>
+      <stop offset="100%" style="stop-color:#800080"/>
+    </linearGradient>
+    <filter id="magicGlow">
+      <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#magicGlow)">
+    <path d="M156 156 L356 156 L356 356 L156 356 Z" fill="url(#book)"/>
+    <path d="M176 176 L336 176 L336 336 L176 336 Z" fill="#DDA0DD" opacity="0.4"/>
+    <path d="M256 196 L276 216 L256 316 L236 316 L216 216 Z" fill="#E6E6FA" opacity="0.6"/>
+    <circle cx="256" cy="236" r="20" fill="#FFFFFF" opacity="0.4"/>
+    <path d="M216 256 Q256 236 296 256" stroke="#FFD700" stroke-width="2" fill="none"/>
+    <path d="M216 276 Q256 256 296 276" stroke="#FFD700" stroke-width="2" fill="none"/>
+  </g>
+</svg>

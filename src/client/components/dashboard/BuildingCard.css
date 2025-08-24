@@ -1,0 +1,140 @@
+.building-card {
+  background: rgba(44, 24, 16, 0.95);
+  border: 2px solid #8b4513;
+  border-radius: 8px;
+  padding: 1.5rem;
+  color: #e8d5b5;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.building-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(139, 69, 19, 0.4);
+}
+
+.building-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #8b4513;
+  padding-bottom: 0.5rem;
+}
+
+.building-header h3 {
+  color: #ffd700;
+  margin: 0;
+  font-size: 1.4rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.building-level {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 0.3rem 0.8rem;
+  border-radius: 4px;
+  border: 1px solid #8b4513;
+}
+
+.building-status {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 0.3rem 1rem;
+  font-size: 0.9rem;
+  border-bottom-left-radius: 8px;
+  color: #000;
+}
+
+.building-description {
+  font-style: italic;
+  margin: 1rem 0;
+  padding: 0.8rem;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.building-stats {
+  margin: 1rem 0;
+}
+
+.stat-section {
+  margin-bottom: 1rem;
+}
+
+.stat-section h4 {
+  color: #ffd700;
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+}
+
+.stat-item, .requirement-item {
+  display: flex;
+  align-items: center;
+  margin: 0.3rem 0;
+  font-size: 0.9rem;
+}
+
+.resource-icon {
+  width: 20px;
+  height: 20px;
+  margin-right: 0.5rem;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.resource-icon.legno { background-image: url('../../assets/resources/wood.svg'); }
+.resource-icon.pietra { background-image: url('../../assets/resources/stone.svg'); }
+.resource-icon.oro { background-image: url('../../assets/resources/gold.svg'); }
+.resource-icon.cristalliMagici { background-image: url('../../assets/resources/crystal.svg'); }
+
+.building-requirements {
+  background: rgba(0, 0, 0, 0.2);
+  padding: 1rem;
+  border-radius: 4px;
+  margin: 1rem 0;
+}
+
+.building-requirements h4 {
+  color: #ffd700;
+  margin-bottom: 0.8rem;
+}
+
+.requirements-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 0.5rem;
+}
+
+.build-time {
+  grid-column: 1 / -1;
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(139, 69, 19, 0.3);
+}
+
+.upgrade-button {
+  width: 100%;
+  padding: 0.8rem;
+  margin-top: 1rem;
+  background: linear-gradient(to bottom, #8b4513, #5c2d0e);
+  border: 1px solid #ffd700;
+  border-radius: 4px;
+  color: #e8d5b5;
+  font-family: 'Cinzel', serif;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.upgrade-button:hover:not(:disabled) {
+  background: linear-gradient(to bottom, #a0522d, #8b4513);
+  transform: translateY(-2px);
+}
+
+.upgrade-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  border-color: #666;
+}

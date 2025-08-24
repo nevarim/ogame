@@ -1,0 +1,254 @@
+	{
+	"Umano": [
+	{	"nome": "Grifone da Battaglia",	"descrizione": "Creatura alata metà leone e metà aquila, usata per assalti rapidi dall'alto."	},
+	{	"nome": "Pegaso",	"descrizione": "Cavallo alato sacro, montatura ideale per messaggeri o combattenti aerei."	},
+	{	"nome": "Manticores",	"descrizione": "Bestia feroce con corpo leonino, ali da pipistrello e coda spinata velenosa."	},
+	{	"nome": "Chimera",	"descrizione": "Mostro a tre teste che unisce le abilità di leone, capra e drago."	},
+	{	"nome": "Cavallo Spettrale",	"descrizione": "Creatura non morta rapida, ideale per incursioni notturne."	},
+	{	"nome": "Drago di Bronzo Giovane",	"descrizione": "Drago benevolo con capacità elettriche, alleato degli umani più nobili."	},
+	{	"nome": "Elementale della Terra",	"descrizione": "Creatura evocata che combatte travolgendo le difese nemiche con la forza del suolo."	},
+	{	"nome": "Tigre Incantata",	"descrizione": "Fiera magica che combina agilità e poteri mistici nei suoi artigli."	},
+	{	"nome": "Lupo Spettrale",	"descrizione": "Bestia dallo sguardo paralizzante, capace di inseguire senza essere vista."	},
+	{	"nome": "Granchio Gigante Runico",	"descrizione": "Creatura da assedio con una corazza incantata resistente a molti attacchi."	},
+	{	"nome": "Serpente del Deserto",	"descrizione": "Predatore magico che si muove agilmente sotto la sabbia."	},
+	{	"nome": "Aquile da Guerra",	"descrizione": "Stormo di aquile magiche addestrate a combattere in cielo e attaccare a comando."	}
+	]
+	"Elfo": [
+	{ "nome": "Drago Fata", "descrizione": "Creatura draconica minuscola con poteri magici illusori." },
+	{ "nome": "Unicorno", "descrizione": "Creatura sacra che sprigiona magia curativa e scaccia il male." },
+	{ "nome": "Ent della Nebbia", "descrizione": "Albero senziente che protegge le foreste e scaglia radici letali." },
+	{ "nome": "Pantera d’Ombra", "descrizione": "Felino elusivo che si fonde con le tenebre per colpire senza essere visto." },
+	{ "nome": "Silvano Celeste", "descrizione": "Spirito magico che incarna la pace e l’equilibrio naturale." },
+	{ "nome": "Fenice Minore", "descrizione": "Uccello di fuoco che rinasce tra le fiamme, portando energia e caos." },
+	{ "nome": "Serpente Alato delle Rovine", "descrizione": "Guardiano antico delle magie perdute, volante e avvelenato." },
+	{ "nome": "Cervo Runico", "descrizione": "Creatura elegante dotata di poteri taumaturgici e incantamenti silvestri." },
+	{ "nome": "Silfide dell’Aria", "descrizione": "Spirito volatile in grado di sferrare raffiche taglienti." },
+	{ "nome": "Grifone della Luna", "descrizione": "Predatore notturno, dotato di artigli d’argento e ali silenziose." },
+	{ "nome": "Drago Verde Cucciolo", "descrizione": "Piccolo drago velenoso legato alle foreste profonde." },
+	{ "nome": "Gatto Invisibile", "descrizione": "Furtivo e letale, capace di scomparire completamente dalla vista." }
+	]
+	"Nano": [
+	{ "nome": "Golem di Ferro", "descrizione": "Costrutto massiccio costruito per assorbire e restituire danni pesanti." },
+	{ "nome": "Elementale della Roccia", "descrizione": "Spirito della terra pura, capace di abbattere fortificazioni con facilità." },
+	{ "nome": "Orso delle Caverne", "descrizione": "Creatura possente usata per difendere le miniere naniche." },
+	{ "nome": "Scorpione Corazzato", "descrizione": "Insetto gigantesco con corazza rinforzata e pungiglione paralizzante." },
+	{ "nome": "Lucertola Magmatica", "descrizione": "Creatura che vive nelle profondità vulcaniche e sputa magma incantato." },
+	{ "nome": "Drago Nano di Cristallo", "descrizione": "Drago minore che protegge i tesori con artigli affilati e magia di pietra." },
+	{ "nome": "Talpa Rocciosa Gigante", "descrizione": "Usata per tunnel, è in grado di destabilizzare le fondamenta nemiche." },
+	{ "nome": "Tartaruga Runica", "descrizione": "Creatura difensiva con guscio inciso da rune protettive." },
+	{ "nome": "Golem di Pietra Antico", "descrizione": "Ancien relic, difficile da distruggere, simbolo della tradizione nanica." },
+	{ "nome": "Aracnide delle Miniere", "descrizione": "Ragno colossale usato in battaglie sotterranee e imboscate." },
+	{ "nome": "Draco Forgiafiamme", "descrizione": "Draghetto legato alla fucina, sputafuoco con resistenza magica." },
+	{ "nome": "Roccia Vivente", "descrizione": "Creatura semicosciente che serve da scudo mobile nelle retrovie." }
+	]
+	"Halfling": [
+	{ "nome": "Furetto Magico", "descrizione": "Bestiola veloce e intelligente, spesso usata come spia." },
+	{ "nome": "Geco delle Ombre", "descrizione": "Creatura arboricola capace di diventare invisibile e scalare qualsiasi superficie." },
+	{ "nome": "Volpe Sussurrante", "descrizione": "Messaggera silenziosa dotata di un'aura ingannevole." },
+	{ "nome": "Corvo Incantato", "descrizione": "Uccello intelligente in grado di rubare piccoli oggetti e lanciare incantesimi minori." },
+	{ "nome": "Draco della Nebbia", "descrizione": "Creatura volante che genera banchi di nebbia confondenti." },
+	{ "nome": "Formichiere Gigante Addestrato", "descrizione": "Usato per distruggere strutture in legno con lingua incantata appiccicosa." },
+	{ "nome": "Toporagno Magico", "descrizione": "Minuscolo e quasi invisibile, capace di intaccare le difese magiche." },
+	{ "nome": "Gatto delle Ombre", "descrizione": "Furtivo e affilato, compagno perfetto per incursioni." },
+	{ "nome": "Manticora Piccola", "descrizione": "Versione ridotta e agile di una manticora, adatta a colpi rapidi." },
+	{ "nome": "Drago Illusorio", "descrizione": "Evocazione effimera che confonde i nemici con illusioni realistiche." },
+	{ "nome": "Gufo Saggio", "descrizione": "Creatura che guida le truppe e scopre imboscate grazie alla sua vista mistica." },
+	{ "nome": "Criceto Gigante Incantato", "descrizione": "Piccolo carro vivente trainato da una forza spropositata." }
+	]
+	"Gnomo": [
+	{ "nome": "Costrutto Sferico", "descrizione": "Macchina magica sferica usata per esplorazione e bombardamenti." },
+	{ "nome": "Golem Meccanico", "descrizione": "Automa robusto armato di lanciarazzi e incudini rotanti." },
+	{ "nome": "Rana Salterina Alchemica", "descrizione": "Creatura esplosiva usata per sabotaggi." },
+	{ "nome": "Serpente di Vapore", "descrizione": "Creatura alchemica che si muove fluttuando tra le trappole." },
+	{ "nome": "Granchio Meccamagico", "descrizione": "Difensore anfibio dalle chele runiche." },
+	{ "nome": "Pupazzo di Legno Animato", "descrizione": "Trappola mobile con sorriso inquietante e segatura esplosiva." },
+	{ "nome": "Tasso Magico", "descrizione": "Feroce e piccolo, dotato di incantesimi rabbiosi." },
+	{ "nome": "Drago Gnomico", "descrizione": "Creatura ibrida fatta di metallo e incantamenti, sputafuoco arcano." },
+	{ "nome": "Formicaia Vivente", "descrizione": "Sciame controllato con precisione chirurgica." },
+	{ "nome": "Cubo Incantato", "descrizione": "Massa gelatinosa programmabile che dissolve tutto ciò che tocca." },
+	{ "nome": "Topo Telecinetico", "descrizione": "Capace di spostare oggetti e innescare trappole con la mente." },
+	{ "nome": "Squalo delle Nuvole", "descrizione": "Creatura volante creata da esperimenti di tempeste artificiali." }
+	]
+	"Mezzelfo": [
+	{ "nome": "Falco Magico", "descrizione": "Spia alata con vista arcana e becco incantato." },
+	{ "nome": "Gatto Arcano", "descrizione": "Felino intelligente in grado di annullare incantesimi." },
+	{ "nome": "Serpente Incantatore", "descrizione": "Creatura ipnotica che può stordire gruppi di nemici." },
+	{ "nome": "Draco delle Onde", "descrizione": "Creatura marina evocata per attacchi misti acqua/fulmine." },
+	{ "nome": "Silvano della Nebbia", "descrizione": "Entità semi-trasparente che cura e nasconde le truppe." },
+	{ "nome": "Ippogrifo", "descrizione": "Creatura volante fiera e versatile, metà cavallo metà rapace." },
+	{ "nome": "Tigre d’Argento", "descrizione": "Bestia agile con aura magica difensiva." },
+	{ "nome": "Lupo dei Due Mondi", "descrizione": "Creatura simbolo della loro dualità, potente in branco." },
+	{ "nome": "Drago di Rame Giovane", "descrizione": "Giocoso ma potente, usa attacchi acidi e illusioni." },
+	{ "nome": "Alce Incantato", "descrizione": "Compagno fiero, usato per assalti silvestri e cerimoniali." },
+	{ "nome": "Arpia Cantante", "descrizione": "Creatura aerea capace di incantare con il canto e il caos." },
+	{ "nome": "Cane Spirituale", "descrizione": "Evocazione leale, utile in supporto e in esplorazione magica." }
+	]
+	"Mezzorco": [
+	{ "nome": "Cinghiale da Guerra", "descrizione": "Creatura feroce e resistente, perfetta per la carica." },
+	{ "nome": "Lucertola da Battaglia", "descrizione": "Reptile robusto, montatura preferita dai clan." },
+	{ "nome": "Lupo Infernale", "descrizione": "Bestia rovente evocata dal piano del fuoco, brucia ogni cosa." },
+	{ "nome": "Gorilla Furioso", "descrizione": "Creatura primitiva dalla forza devastante." },
+	{ "nome": "Drago Rosso Cucciolo", "descrizione": "Giovane ma distruttivo, incarna la furia brutale." },
+	{ "nome": "Vipera Gigas", "descrizione": "Serpente colossale con zanne avvelenate e letali." },
+	{ "nome": "Orso delle Fosse", "descrizione": "Allenato per l’arena, capace di combattere fino alla morte." },
+	{ "nome": "Ratto da Massacro", "descrizione": "Creatura squamosa e aggressiva, attacca in sciami." },
+	{ "nome": "Demone Minore Incatenato", "descrizione": "Usato come bestia da guerra grazie a rune di controllo." },
+	{ "nome": "Scimmia dell’Odio", "descrizione": "Creatura incantata da magia brutale, imprevedibile." },
+	{ "nome": "Bestia delle Lame", "descrizione": "Creatura creata con lame fuse nella carne, puro assalto." },
+	{ "nome": "Basilisco da Assalto", "descrizione": "Creatura il cui sguardo pietrifica, usata come deterrente brutale." }
+	]
+	"Tengu"[
+	{"name": "Corvo della Tempesta", "description": "Un rapace nero con poteri fulminei che attacca dall'alto."},
+	{"name": "Beccoduro", "description": "Creatura aviana con becco d'acciaio, abile nel perforare armature."},
+	{"name": "Karakasa Stregato", "description": "Ombrello vivente con un occhio e una lingua, evoca vento e paura."},
+	{"name": "Rapace delle Ombre", "description": "Falco silenzioso capace di teletrasportarsi tra le ombre."},
+	{"name": "Arpia Nebbiosa", "description": "Creatura volante che confonde i nemici con nebbie illusorie."},
+	{"name": "Occhio del Vento", "description": "Entità eterea a forma di occhio fluttuante che manipola le correnti d’aria."},
+	{"name": "Grifone Notturno", "description": "Grifone silenzioso, perfetto per incursioni notturne."},
+	{"name": "Spirito Tengu Antico", "description": "Manifestazione di un antico spirito Tengu, maestro della spada."},
+	{"name": "Corvo Incantato", "description": "Uccello magico in grado di lanciare incantesimi illusori."},
+	{"name": "Vento Tagliente", "description": "Essere d’aria che scaglia lame fatte di vento contro i nemici."},
+	{"name": "Kasha Volante", "description": "Demone felino aviano che ruba le anime cadute sul campo."},
+	{"name": "Araldo del Cielo", "description": "Bestia sacra alata con aura protettiva e offensiva."}
+	]
+	"Hobgoblin"[
+	{"name": "Mastino da Guerra Infernale", "description": "Segugio demoniaco, addestrato per il combattimento disciplinato."},
+	{"name": "Cinghiale d'Assalto", "description": "Bestia aggressiva corazzata, utilizzata per sfondare le difese."},
+	{"name": "Ciclopide da Assedio", "description": "Gigante monocolo che brandisce enormi armi d'assedio."},
+	{"name": "Troll d'Acciaio", "description": "Troll modificato magicamente per resistere al fuoco e all'acciaio."},
+	{"name": "Grifone da Battaglia", "description": "Creatura alata equipaggiata con armature e bardature pesanti."},
+	{"name": "Drago di Ferro", "description": "Mini-dragone con scaglie metalliche, sputafuoco e resistenza agli incantesimi."},
+	{"name": "Lucertola da Guerra", "description": "Rettili da combattimento corazzati usati per cariche devastanti."},
+	{"name": "Minotauro d’Assedio", "description": "Creatura con forza colossale, capace di abbattere mura fortificate."},
+	{"name": "Aracne Colossale", "description": "Ragno gigante usato per infiltrazioni murarie e attacchi notturni."},
+	{"name": "Golem di Pietra", "description": "Costrutto magico per difesa e supporto frontale."},
+	{"name": "Idra da Trincea", "description": "Mostro con più teste, addestrato per la difesa delle linee."},
+	{"name": "Basilisco da Guardia", "description": "Creatura con sguardo pietrificante, posta a difesa di punti strategici."}
+	]
+	"Tiefling"[
+	{"name": "Segugio Infernale", "description": "Cane demoniaco in grado di sputare fiamme e seguire le anime."},
+	{"name": "Imp delle Lame", "description": "Piccolo demone armato, capace di teletrasportarsi brevemente."},
+	{"name": "Incubo Alato", "description": "Cavallo demoniaco volante, portatore di sogni funesti."},
+	{"name": "Cerbero Minore", "description": "Bestia a tre teste con alito rovente, guardiano di portali oscuri."},
+	{"name": "Gatto delle Fiamme", "description": "Felino magico che arde eternamente senza consumarsi."},
+	{"name": "Demone di Fumo", "description": "Creatura fatta di fumo e brace, difficile da colpire e letale."},
+	{"name": "Dracofiammante", "description": "Mini-drago Tiefling con alito incendiario e immunità al fuoco."},
+	{"name": "Serpente Infernale", "description": "Ofide di lava che si insinua nelle difese nemiche."},
+	{"name": "Ombra Fiammeggiante", "description": "Entità demoniaca fatta di fiamme oscure."},
+	{"name": "Ifrit del Caos", "description": "Elementale del fuoco selvaggio e imprevedibile."},
+	{"name": "Bestia dell'Abisso", "description": "Mostro evocato dai piani inferiori, in costante mutazione."},
+	{"name": "Tartaruga Magmatica", "description": "Creatura difensiva con corazza incandescente."}
+	]
+	"Aasimar"[
+	{"name": "Cervo Celeste", "description": "Creatura pura che sprigiona aura curativa dai suoi zoccoli."},
+	{"name": "Falco della Luce", "description": "Uccello sacro, capace di lanciare lampi abbaglianti."},
+	{"name": "Pegaso Dorato", "description": "Cavallo alato sacro, simbolo di giustizia e protezione."},
+	{"name": "Grifone del Sole", "description": "Creatura alata infusa di energia solare."},
+	{"name": "Unicorno della Speranza", "description": "Essere raro con poteri di guarigione e protezione."},
+	{"name": "Drago Aureo Giovane", "description": "Piccolo drago d'oro, incarnazione di bontà e saggezza."},
+	{"name": "Leone Radioso", "description": "Felino sacro, capace di respingere il male con il suo ruggito."},
+	{"name": "Serafino Minore", "description": "Spirito celestiale fluttuante, dotato di poteri di luce."},
+	{"name": "Colomba Lucente", "description": "Messaggera divina in grado di disarmare con la sua presenza."},
+	{"name": "Custode Celestiale", "description": "Golem di luce, creato per proteggere i templi sacri."},
+	{"name": "Draco della Benedizione", "description": "Draghetto che emana aura positiva e fortificante."},
+	{"name": "Pantera Astrale", "description": "Creatura felina in grado di camminare tra i piani e sfuggire al male."}
+	]
+	"Fetchling"[
+	{"name": "Segugio delle Ombre", "description": "Cane d’ombra silenzioso, letale in gruppo."},
+	{"name": "Gatto del Piano Oscuro", "description": "Felino etereo, capace di diventare intangibile."},
+	{"name": "Serpe d’Ombra", "description": "Creatura strisciante che si fonde con le tenebre."},
+	{"name": "Ombra Lacerante", "description": "Essere incorporeo che infligge ferite mentali e fisiche."},
+	{"name": "Mantide dell’Oblio", "description": "Insetto assassino, letale e silenzioso."},
+	{"name": "Corvo delle Tenebre", "description": "Uccello spettrale che emette grida paralizzanti."},
+	{"name": "Stalker della Notte", "description": "Predatore silenzioso invisibile al buio totale."},
+	{"name": "Pantera del Crepuscolo", "description": "Felino che si muove tra luce e ombra."},
+	{"name": "Bestia del Piano d’Ombra", "description": "Creatura nata tra i veli della realtà, mutaforma e subdola."},
+	{"name": "Spettro Incatenato", "description": "Anima imprigionata con catene fatte di oscurità pura."},
+	{"name": "Drago Notturno", "description": "Mini-drago d’ombra, sputatore di oscurità e illusione."},
+	{"name": "Ombra della Luna Nera", "description": "Entità che si nutre di paura e oscurità."}
+	]
+	"Ratfolk"[
+	{"name": "Ratto da Battaglia", "description": "Addestrato per attacchi rapidi e velenosi."},
+	{"name": "Sciame di Morditori", "description": "Sciame di piccoli roditori che divorano tutto ciò che incontrano."},
+	{"name": "Talpa Gigante", "description": "Scavatore instancabile, utile per incursioni sotterranee."},
+	{"name": "Ratto Meccanico", "description": "Creatura artificiale armata di trappole e aculei."},
+	{"name": "Lucertola da Miniera", "description": "Rettile docile usato come trasporto e combattente leggero."},
+	{"name": "Insetto Bombardiere", "description": "Insetto esplosivo usato in attacchi kamikaze."},
+	{"name": "Mangiatunnel", "description": "Creatura che divora terra e pietra con rapidità."},
+	{"name": "Sciame Infetto", "description": "Insetti portatori di malattie, perfetti per sabotaggi."},
+	{"name": "Ratto Psionico", "description": "Creatura intelligente capace di comunicazione mentale e illusioni."},
+	{"name": "Bestia Ferrata", "description": "Roditore corazzato dotato di artigli meccanici."},
+	{"name": "Scolopendra da Assalto", "description": "Millepiedi gigante velenoso con mandibole taglienti."},
+	{"name": "Golem Ratto", "description": "Costrutto con forma di ratto, programmato per difesa e sabotaggio."}
+	]
+	"Dhampir"[
+	{"name": "Lupo Vampirico", "description": "Bestia feroce e assetata di sangue, con la capacità di rigenerarsi."},
+	{"name": "Corvo del Sangue", "description": "Uccello notturno che si nutre di sangue e trasmette oscurità."},
+	{"name": "Banshee della Notte", "description": "Spirito demoniaco che drena la vita con il suo urlo."},
+	{"name": "Gatto delle Tenebre", "description": "Felino notturno che si nasconde nell'ombra, letale in combattimento."},
+	{"name": "Guerriero Ematofago", "description": "Essere morto-vivente che combatte con forza sovrumana e ha sete di sangue."},
+	{"name": "Serpente Vampirico", "description": "Creatura che può succhiare il sangue delle sue vittime con i suoi morsi."},
+	{"name": "Drago della Notte", "description": "Mini-drago che può prosciugare la vita dei nemici con il suo sguardo."},
+	{"name": "Spettro del Venerdì", "description": "Creatura incorporea che si nutre delle paure delle sue vittime."},
+	{"name": "Strige Drenante", "description": "Uccello simile a un pipistrello, capace di succhiare energia vitale."},
+	{"name": "Lich da Battaglia", "description": "Necromante morto-vivente che può rianimare i cadaveri come schiavi."},
+	{"name": "Ragno delle Tenebre", "description": "Creatura velenosa che si muove silenziosa nel buio più profondo."},
+	{"name": "Behemoth della Mezzanotte", "description": "Gigante vampirico che esce solo di notte, con un corpo immortale e indistruttibile."}
+	]
+	"Kitsune"[
+	{"name": "Volpe Incantatrice", "description": "Volpe magica in grado di cambiare forma e ingannare i nemici."},
+	{"name": "Tengu di Fuoco", "description": "Uccello metà volpe, capace di manipolare fiamme magiche."},
+	{"name": "Lama dell'Inganno", "description": "Creatura aggraziata e rapida, in grado di creare illusioni mentre attacca."},
+	{"name": "Serpente Magico", "description": "Serpente capace di trasformarsi in un altro animale per ingannare gli avversari."},
+	{"name": "Drago di Zanna", "description": "Piccolo drago magico capace di generare illusioni e confondere i nemici."},
+	{"name": "Volpe da Battaglia", "description": "Volpe che impiega il suo ingegno e la sua velocità in battaglia."},
+	{"name": "Bestia Metamorfa", "description": "Creatura che può cambiare forma, adattandosi a ogni situazione."},
+	{"name": "Troll delle Illusioni", "description": "Mostro con la capacità di distorcere la realtà circostante."},
+	{"name": "Fata Volpina", "description": "Creatura fata, capace di curare e confondere gli avversari."},
+	{"name": "Lupo Incantato", "description": "Un lupo che può scatenare magie naturali per confondere e debilitare il nemico."},
+	{"name": "Drago della Mente", "description": "Mini-drago che manipola le percezioni altrui."},
+	{"name": "Piuma di Luce", "description": "Volatile di luce, capace di disorientare gli avversari con fulmini accecanti."}
+	]
+	"Oread"[
+	{"name": "Golem di Roccia", "description": "Creatura di pietra che difende i confini naturali e la sua terra."},
+	{"name": "Minotauro di Pietra", "description": "Forza bruta in forma di minotauro, capace di distruggere terreni solidi."},
+	{"name": "Grifone delle Montagne", "description": "Creature alate che dominano le vette più alte, capaci di distruggere le difese nemiche."},
+	{"name": "Ippogrifo di Terra", "description": "Creatura metà cavallo e metà aquila, capace di resistere a qualsiasi terreno."},
+	{"name": "Gorilla di Ferro", "description": "Bestia forte e protetta da una corazza naturale di pietra."},
+	{"name": "Drago di Terra", "description": "Creatura che sputa fango e polvere, capace di alterare la geografia."},
+	{"name": "Scorpione di Roccia", "description": "Creatura velenosa con il corpo rivestito di scaglie di pietra."},
+	{"name": "Cinghiale Montano", "description": "Cinghiale infuso di potere roccioso, usato per attacchi in formazione."},
+	{"name": "Elementale della Terra", "description": "Essenza che si materializza per difendere la sua terra natale."},
+	{"name": "Troll della Terra", "description": "Troll che raccoglie e utilizza la terra per resistere e attaccare."},
+	{"name": "Gigante della Pietra", "description": "Colossale bestia che solca la terra, distruggendo tutto nel suo cammino."},
+	{"name": "Cavallo Roccioso", "description": "Animale resistente con gambe d'acciaio che scivola sopra terreni difficili."}
+	]
+	"Sylph"[
+	{"name": "Drago dell'Aria", "description": "Mini-drago capace di volare tra tempeste e controllare il vento."},
+	{"name": "Grifone Tempestoso", "description": "Creatura alata capace di scatenare venti devastanti."},
+	{"name": "Vento di Fulmini", "description": "Entità di vento rapido che genera scariche elettriche."},
+	{"name": "Falco dei Cieli", "description": "Creatura volante che emette urla ad alta frequenza per disorientare."},
+	{"name": "Piuma del Vento", "description": "Creatura eterea che si dissolve nell'aria mentre attacca."},
+	{"name": "Serpente Elettrico", "description": "Serpente in grado di scatenare scariche elettriche devastanti."},
+	{"name": "Pavone Tempestoso", "description": "Uccello che può creare venti potenti, sbattendo le ali."},
+	{"name": "Grillo Tempestivo", "description": "Creatura piccola ma agile, capace di attivare tempeste di polvere."},
+	{"name": "Roccia Fluttuante", "description": "Creatura solida ma leggera come l'aria, che può galleggiare sopra le terre."},
+	{"name": "Elementale del Vento", "description": "Entità che controlla il vento, rendendolo letale per chi si avvicina."},
+	{"name": "Tornado Eclissato", "description": "Vortice di vento capace di risucchiare tutto a sè."},
+	{"name": "Stormo degli Eletti", "description": "Gruppo di uccelli giganteschi che cavalcano le tempeste."}
+	]
+	"Ifrit"[
+	{"name": "Cavallo di Lava", "description": "Cavallo che corre su fiumi di lava, con fiamme che escono dalla criniera."},
+	{"name": "Demone di Fuoco", "description": "Creatura infernale che emana calore e fiamme da ogni poro."},
+	{"name": "Drago Incendiario", "description": "Drago che sputa fiamme ardenti in ogni direzione."},
+	{"name": "Lupo di Fiamme", "description": "Lupo con il corpo infuocato, capace di abbattere nemici con il suo morso infuocato."},
+	{"name": "Serpente di Magma", "description": "Serpente che si nasconde nella lava, pronto ad attaccare senza preavviso."},
+	{"name": "Bestia di Fuoco", "description": "Creatura furiosa che lascia scie di fuoco mentre si muove."},
+	{"name": "Cinghiale di Fuoco", "description": "Cinghiale con il corpo fiammeggiante che distrugge tutto ciò che tocca."},
+	{"name": "Golem di Lava", "description": "Costrutto infuocato, che distrugge tutto attraverso il calore."},
+	{"name": "Vulcano Camminante", "description": "Gigante di fuoco che si sposta attraverso terreni incandescenti."},
+	{"name": "Volpe di Magma", "description": "Creatura agile e veloce che lascia tracce di magma ovunque."},
+	{"name": "Ragno Magmatico", "description": "Ragno che può camminare attraverso il magma e usare la fiamma per colpire."},
+	{"name": "Gigante del Fuoco", "description": "Essere che porta la distruzione, camminando su terre infuocate."}
+	]
+	}

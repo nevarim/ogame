@@ -1,0 +1,1214 @@
+{
+  "Caserma": [
+    {
+      "level": 1,
+      "building": "Caserma",
+      "cost": {
+        "Legname Incantato": 100,
+        "Monete d’Oro": 200
+      },
+      "build_time_seconds": 60,
+      "benefit_multiplier": 1.0
+    },
+    {
+      "level": 2,
+      "building": "Caserma",
+      "cost": {
+        "Legname Incantato": 114,
+        "Monete d’Oro": 229
+      },
+      "build_time_seconds": 138,
+      "benefit_multiplier": 1.15
+    },
+    {
+      "level": 3,
+      "building": "Caserma",
+      "cost": {
+        "Legname Incantato": 132,
+        "Monete d’Oro": 264
+      },
+      "build_time_seconds": 238,
+      "benefit_multiplier": 1.32
+    },
+    {
+      "level": 4,
+      "building": "Caserma",
+      "cost": {
+        "Legname Incantato": 152,
+        "Monete d’Oro": 304
+      },
+      "build_time_seconds": 365,
+      "benefit_multiplier": 1.52
+    },
+    {
+      "level": 5,
+      "building": "Caserma",
+      "cost": {
+        "Legname Incantato": 174,
+        "Monete d’Oro": 349
+      },
+      "build_time_seconds": 524,
+      "benefit_multiplier": 1.75
+    },
+    {
+      "level": 6,
+      "building": "Caserma",
+      "cost": {
+        "Legname Incantato": 201,
+        "Monete d’Oro": 402
+      },
+      "build_time_seconds": 724,
+      "benefit_multiplier": 2.01
+    },
+    {
+      "level": 7,
+      "building": "Caserma",
+      "cost": {
+        "Legname Incantato": 231,
+        "Monete d’Oro": 462
+      },
+      "build_time_seconds": 971,
+      "benefit_multiplier": 2.31
+    },
+    {
+      "level": 8,
+      "building": "Caserma",
+      "cost": {
+        "Legname Incantato": 266,
+        "Monete d’Oro": 532
+      },
+      "build_time_seconds": 1276,
+      "benefit_multiplier": 2.66
+    },
+    {
+      "level": 9,
+      "building": "Caserma",
+      "cost": {
+        "Legname Incantato": 305,
+        "Monete d’Oro": 611
+      },
+      "build_time_seconds": 1651,
+      "benefit_multiplier": 3.06
+    },
+    {
+      "level": 10,
+      "building": "Caserma",
+      "cost": {
+        "Legname Incantato": 351,
+        "Monete d’Oro": 703
+      },
+      "build_time_seconds": 2110,
+      "benefit_multiplier": 3.52
+    },
+    {
+      "level": 11,
+      "building": "Caserma",
+      "cost": {
+        "Legname Incantato": 404,
+        "Monete d’Oro": 809
+      },
+      "build_time_seconds": 2670,
+      "benefit_multiplier": 4.05
+    },
+    {
+      "level": 12,
+      "building": "Caserma",
+      "cost": {
+        "Legname Incantato": 465,
+        "Monete d’Oro": 930
+      },
+      "build_time_seconds": 3349,
+      "benefit_multiplier": 4.65
+    },
+    {
+      "level": 13,
+      "building": "Caserma",
+      "cost": {
+        "Legname Incantato": 535,
+        "Monete d’Oro": 1070
+      },
+      "build_time_seconds": 4173,
+      "benefit_multiplier": 5.35
+    },
+    {
+      "level": 14,
+      "building": "Caserma",
+      "cost": {
+        "Legname Incantato": 615,
+        "Monete d’Oro": 1230
+      },
+      "build_time_seconds": 5168,
+      "benefit_multiplier": 6.15
+    },
+    {
+      "level": 15,
+      "building": "Caserma",
+      "cost": {
+        "Legname Incantato": 707,
+        "Monete d’Oro": 1415
+      },
+      "build_time_seconds": 6368,
+      "benefit_multiplier": 7.08
+    },
+    {
+      "level": 16,
+      "building": "Caserma",
+      "cost": {
+        "Legname Incantato": 813,
+        "Monete d’Oro": 1627
+      },
+      "build_time_seconds": 7811,
+      "benefit_multiplier": 8.14
+    },
+    {
+      "level": 17,
+      "building": "Caserma",
+      "cost": {
+        "Legname Incantato": 935,
+        "Monete d’Oro": 1871
+      },
+      "build_time_seconds": 9544,
+      "benefit_multiplier": 9.36
+    },
+    {
+      "level": 18,
+      "building": "Caserma",
+      "cost": {
+        "Legname Incantato": 1076,
+        "Monete d’Oro": 2152
+      },
+      "build_time_seconds": 11622,
+      "benefit_multiplier": 10.76
+    },
+    {
+      "level": 19,
+      "building": "Caserma",
+      "cost": {
+        "Legname Incantato": 1237,
+        "Monete d’Oro": 2475
+      },
+      "build_time_seconds": 14108,
+      "benefit_multiplier": 12.38
+    },
+    {
+      "level": 20,
+      "building": "Caserma",
+      "cost": {
+        "Legname Incantato": 1423,
+        "Monete d’Oro": 2846
+      },
+      "build_time_seconds": 17078,
+      "benefit_multiplier": 14.23
+    }
+  ],
+  "Accademia Magica": [
+    {
+      "level": 1,
+      "building": "Accademia Magica",
+      "cost": {
+        "Cristalli Magici": 150,
+        "Conoscenza Arcana": 100
+      },
+      "build_time_seconds": 60,
+      "benefit_multiplier": 1.0
+    },
+    {
+      "level": 2,
+      "building": "Accademia Magica",
+      "cost": {
+        "Cristalli Magici": 172,
+        "Conoscenza Arcana": 114
+      },
+      "build_time_seconds": 138,
+      "benefit_multiplier": 1.15
+    },
+    {
+      "level": 3,
+      "building": "Accademia Magica",
+      "cost": {
+        "Cristalli Magici": 198,
+        "Conoscenza Arcana": 132
+      },
+      "build_time_seconds": 238,
+      "benefit_multiplier": 1.32
+    },
+    {
+      "level": 4,
+      "building": "Accademia Magica",
+      "cost": {
+        "Cristalli Magici": 228,
+        "Conoscenza Arcana": 152
+      },
+      "build_time_seconds": 365,
+      "benefit_multiplier": 1.52
+    },
+    {
+      "level": 5,
+      "building": "Accademia Magica",
+      "cost": {
+        "Cristalli Magici": 262,
+        "Conoscenza Arcana": 174
+      },
+      "build_time_seconds": 524,
+      "benefit_multiplier": 1.75
+    },
+    {
+      "level": 6,
+      "building": "Accademia Magica",
+      "cost": {
+        "Cristalli Magici": 301,
+        "Conoscenza Arcana": 201
+      },
+      "build_time_seconds": 724,
+      "benefit_multiplier": 2.01
+    },
+    {
+      "level": 7,
+      "building": "Accademia Magica",
+      "cost": {
+        "Cristalli Magici": 346,
+        "Conoscenza Arcana": 231
+      },
+      "build_time_seconds": 971,
+      "benefit_multiplier": 2.31
+    },
+    {
+      "level": 8,
+      "building": "Accademia Magica",
+      "cost": {
+        "Cristalli Magici": 399,
+        "Conoscenza Arcana": 266
+      },
+      "build_time_seconds": 1276,
+      "benefit_multiplier": 2.66
+    },
+    {
+      "level": 9,
+      "building": "Accademia Magica",
+      "cost": {
+        "Cristalli Magici": 458,
+        "Conoscenza Arcana": 305
+      },
+      "build_time_seconds": 1651,
+      "benefit_multiplier": 3.06
+    },
+    {
+      "level": 10,
+      "building": "Accademia Magica",
+      "cost": {
+        "Cristalli Magici": 527,
+        "Conoscenza Arcana": 351
+      },
+      "build_time_seconds": 2110,
+      "benefit_multiplier": 3.52
+    },
+    {
+      "level": 11,
+      "building": "Accademia Magica",
+      "cost": {
+        "Cristalli Magici": 606,
+        "Conoscenza Arcana": 404
+      },
+      "build_time_seconds": 2670,
+      "benefit_multiplier": 4.05
+    },
+    {
+      "level": 12,
+      "building": "Accademia Magica",
+      "cost": {
+        "Cristalli Magici": 697,
+        "Conoscenza Arcana": 465
+      },
+      "build_time_seconds": 3349,
+      "benefit_multiplier": 4.65
+    },
+    {
+      "level": 13,
+      "building": "Accademia Magica",
+      "cost": {
+        "Cristalli Magici": 802,
+        "Conoscenza Arcana": 535
+      },
+      "build_time_seconds": 4173,
+      "benefit_multiplier": 5.35
+    },
+    {
+      "level": 14,
+      "building": "Accademia Magica",
+      "cost": {
+        "Cristalli Magici": 922,
+        "Conoscenza Arcana": 615
+      },
+      "build_time_seconds": 5168,
+      "benefit_multiplier": 6.15
+    },
+    {
+      "level": 15,
+      "building": "Accademia Magica",
+      "cost": {
+        "Cristalli Magici": 1061,
+        "Conoscenza Arcana": 707
+      },
+      "build_time_seconds": 6368,
+      "benefit_multiplier": 7.08
+    },
+    {
+      "level": 16,
+      "building": "Accademia Magica",
+      "cost": {
+        "Cristalli Magici": 1220,
+        "Conoscenza Arcana": 813
+      },
+      "build_time_seconds": 7811,
+      "benefit_multiplier": 8.14
+    },
+    {
+      "level": 17,
+      "building": "Accademia Magica",
+      "cost": {
+        "Cristalli Magici": 1403,
+        "Conoscenza Arcana": 935
+      },
+      "build_time_seconds": 9544,
+      "benefit_multiplier": 9.36
+    },
+    {
+      "level": 18,
+      "building": "Accademia Magica",
+      "cost": {
+        "Cristalli Magici": 1614,
+        "Conoscenza Arcana": 1076
+      },
+      "build_time_seconds": 11622,
+      "benefit_multiplier": 10.76
+    },
+    {
+      "level": 19,
+      "building": "Accademia Magica",
+      "cost": {
+        "Cristalli Magici": 1856,
+        "Conoscenza Arcana": 1237
+      },
+      "build_time_seconds": 14108,
+      "benefit_multiplier": 12.38
+    },
+    {
+      "level": 20,
+      "building": "Accademia Magica",
+      "cost": {
+        "Cristalli Magici": 2134,
+        "Conoscenza Arcana": 1423
+      },
+      "build_time_seconds": 17078,
+      "benefit_multiplier": 14.23
+    }
+  ],
+  "Miniera di Minerale Runico": [
+    {
+      "level": 1,
+      "building": "Miniera di Minerale Runico",
+      "cost": {
+        "Legname Incantato": 80,
+        "Monete d’Oro": 100
+      },
+      "build_time_seconds": 60,
+      "benefit_multiplier": 1.0
+    },
+    {
+      "level": 2,
+      "building": "Miniera di Minerale Runico",
+      "cost": {
+        "Legname Incantato": 92,
+        "Monete d’Oro": 114
+      },
+      "build_time_seconds": 138,
+      "benefit_multiplier": 1.15
+    },
+    {
+      "level": 3,
+      "building": "Miniera di Minerale Runico",
+      "cost": {
+        "Legname Incantato": 105,
+        "Monete d’Oro": 132
+      },
+      "build_time_seconds": 238,
+      "benefit_multiplier": 1.32
+    },
+    {
+      "level": 4,
+      "building": "Miniera di Minerale Runico",
+      "cost": {
+        "Legname Incantato": 121,
+        "Monete d’Oro": 152
+      },
+      "build_time_seconds": 365,
+      "benefit_multiplier": 1.52
+    },
+    {
+      "level": 5,
+      "building": "Miniera di Minerale Runico",
+      "cost": {
+        "Legname Incantato": 139,
+        "Monete d’Oro": 174
+      },
+      "build_time_seconds": 524,
+      "benefit_multiplier": 1.75
+    },
+    {
+      "level": 6,
+      "building": "Miniera di Minerale Runico",
+      "cost": {
+        "Legname Incantato": 160,
+        "Monete d’Oro": 201
+      },
+      "build_time_seconds": 724,
+      "benefit_multiplier": 2.01
+    },
+    {
+      "level": 7,
+      "building": "Miniera di Minerale Runico",
+      "cost": {
+        "Legname Incantato": 185,
+        "Monete d’Oro": 231
+      },
+      "build_time_seconds": 971,
+      "benefit_multiplier": 2.31
+    },
+    {
+      "level": 8,
+      "building": "Miniera di Minerale Runico",
+      "cost": {
+        "Legname Incantato": 212,
+        "Monete d’Oro": 266
+      },
+      "build_time_seconds": 1276,
+      "benefit_multiplier": 2.66
+    },
+    {
+      "level": 9,
+      "building": "Miniera di Minerale Runico",
+      "cost": {
+        "Legname Incantato": 244,
+        "Monete d’Oro": 305
+      },
+      "build_time_seconds": 1651,
+      "benefit_multiplier": 3.06
+    },
+    {
+      "level": 10,
+      "building": "Miniera di Minerale Runico",
+      "cost": {
+        "Legname Incantato": 281,
+        "Monete d’Oro": 351
+      },
+      "build_time_seconds": 2110,
+      "benefit_multiplier": 3.52
+    },
+    {
+      "level": 11,
+      "building": "Miniera di Minerale Runico",
+      "cost": {
+        "Legname Incantato": 323,
+        "Monete d’Oro": 404
+      },
+      "build_time_seconds": 2670,
+      "benefit_multiplier": 4.05
+    },
+    {
+      "level": 12,
+      "building": "Miniera di Minerale Runico",
+      "cost": {
+        "Legname Incantato": 372,
+        "Monete d’Oro": 465
+      },
+      "build_time_seconds": 3349,
+      "benefit_multiplier": 4.65
+    },
+    {
+      "level": 13,
+      "building": "Miniera di Minerale Runico",
+      "cost": {
+        "Legname Incantato": 428,
+        "Monete d’Oro": 535
+      },
+      "build_time_seconds": 4173,
+      "benefit_multiplier": 5.35
+    },
+    {
+      "level": 14,
+      "building": "Miniera di Minerale Runico",
+      "cost": {
+        "Legname Incantato": 492,
+        "Monete d’Oro": 615
+      },
+      "build_time_seconds": 5168,
+      "benefit_multiplier": 6.15
+    },
+    {
+      "level": 15,
+      "building": "Miniera di Minerale Runico",
+      "cost": {
+        "Legname Incantato": 566,
+        "Monete d’Oro": 707
+      },
+      "build_time_seconds": 6368,
+      "benefit_multiplier": 7.08
+    },
+    {
+      "level": 16,
+      "building": "Miniera di Minerale Runico",
+      "cost": {
+        "Legname Incantato": 650,
+        "Monete d’Oro": 813
+      },
+      "build_time_seconds": 7811,
+      "benefit_multiplier": 8.14
+    },
+    {
+      "level": 17,
+      "building": "Miniera di Minerale Runico",
+      "cost": {
+        "Legname Incantato": 748,
+        "Monete d’Oro": 935
+      },
+      "build_time_seconds": 9544,
+      "benefit_multiplier": 9.36
+    },
+    {
+      "level": 18,
+      "building": "Miniera di Minerale Runico",
+      "cost": {
+        "Legname Incantato": 860,
+        "Monete d’Oro": 1076
+      },
+      "build_time_seconds": 11622,
+      "benefit_multiplier": 10.76
+    },
+    {
+      "level": 19,
+      "building": "Miniera di Minerale Runico",
+      "cost": {
+        "Legname Incantato": 990,
+        "Monete d’Oro": 1237
+      },
+      "build_time_seconds": 14108,
+      "benefit_multiplier": 12.38
+    },
+    {
+      "level": 20,
+      "building": "Miniera di Minerale Runico",
+      "cost": {
+        "Legname Incantato": 1138,
+        "Monete d’Oro": 1423
+      },
+      "build_time_seconds": 17078,
+      "benefit_multiplier": 14.23
+    }
+  ],
+  "Tempio della Luce": [
+    {
+      "level": 1,
+      "building": "Tempio della Luce",
+      "cost": {
+        "Influsso Astrale": 100,
+        "Cristalli Magici": 200
+      },
+      "build_time_seconds": 60,
+      "benefit_multiplier": 1.0
+    },
+    {
+      "level": 2,
+      "building": "Tempio della Luce",
+      "cost": {
+        "Influsso Astrale": 114,
+        "Cristalli Magici": 229
+      },
+      "build_time_seconds": 138,
+      "benefit_multiplier": 1.15
+    },
+    {
+      "level": 3,
+      "building": "Tempio della Luce",
+      "cost": {
+        "Influsso Astrale": 132,
+        "Cristalli Magici": 264
+      },
+      "build_time_seconds": 238,
+      "benefit_multiplier": 1.32
+    },
+    {
+      "level": 4,
+      "building": "Tempio della Luce",
+      "cost": {
+        "Influsso Astrale": 152,
+        "Cristalli Magici": 304
+      },
+      "build_time_seconds": 365,
+      "benefit_multiplier": 1.52
+    },
+    {
+      "level": 5,
+      "building": "Tempio della Luce",
+      "cost": {
+        "Influsso Astrale": 174,
+        "Cristalli Magici": 349
+      },
+      "build_time_seconds": 524,
+      "benefit_multiplier": 1.75
+    },
+    {
+      "level": 6,
+      "building": "Tempio della Luce",
+      "cost": {
+        "Influsso Astrale": 201,
+        "Cristalli Magici": 402
+      },
+      "build_time_seconds": 724,
+      "benefit_multiplier": 2.01
+    },
+    {
+      "level": 7,
+      "building": "Tempio della Luce",
+      "cost": {
+        "Influsso Astrale": 231,
+        "Cristalli Magici": 462
+      },
+      "build_time_seconds": 971,
+      "benefit_multiplier": 2.31
+    },
+    {
+      "level": 8,
+      "building": "Tempio della Luce",
+      "cost": {
+        "Influsso Astrale": 266,
+        "Cristalli Magici": 532
+      },
+      "build_time_seconds": 1276,
+      "benefit_multiplier": 2.66
+    },
+    {
+      "level": 9,
+      "building": "Tempio della Luce",
+      "cost": {
+        "Influsso Astrale": 305,
+        "Cristalli Magici": 611
+      },
+      "build_time_seconds": 1651,
+      "benefit_multiplier": 3.06
+    },
+    {
+      "level": 10,
+      "building": "Tempio della Luce",
+      "cost": {
+        "Influsso Astrale": 351,
+        "Cristalli Magici": 703
+      },
+      "build_time_seconds": 2110,
+      "benefit_multiplier": 3.52
+    },
+    {
+      "level": 11,
+      "building": "Tempio della Luce",
+      "cost": {
+        "Influsso Astrale": 404,
+        "Cristalli Magici": 809
+      },
+      "build_time_seconds": 2670,
+      "benefit_multiplier": 4.05
+    },
+    {
+      "level": 12,
+      "building": "Tempio della Luce",
+      "cost": {
+        "Influsso Astrale": 465,
+        "Cristalli Magici": 930
+      },
+      "build_time_seconds": 3349,
+      "benefit_multiplier": 4.65
+    },
+    {
+      "level": 13,
+      "building": "Tempio della Luce",
+      "cost": {
+        "Influsso Astrale": 535,
+        "Cristalli Magici": 1070
+      },
+      "build_time_seconds": 4173,
+      "benefit_multiplier": 5.35
+    },
+    {
+      "level": 14,
+      "building": "Tempio della Luce",
+      "cost": {
+        "Influsso Astrale": 615,
+        "Cristalli Magici": 1230
+      },
+      "build_time_seconds": 5168,
+      "benefit_multiplier": 6.15
+    },
+    {
+      "level": 15,
+      "building": "Tempio della Luce",
+      "cost": {
+        "Influsso Astrale": 707,
+        "Cristalli Magici": 1415
+      },
+      "build_time_seconds": 6368,
+      "benefit_multiplier": 7.08
+    },
+    {
+      "level": 16,
+      "building": "Tempio della Luce",
+      "cost": {
+        "Influsso Astrale": 813,
+        "Cristalli Magici": 1627
+      },
+      "build_time_seconds": 7811,
+      "benefit_multiplier": 8.14
+    },
+    {
+      "level": 17,
+      "building": "Tempio della Luce",
+      "cost": {
+        "Influsso Astrale": 935,
+        "Cristalli Magici": 1871
+      },
+      "build_time_seconds": 9544,
+      "benefit_multiplier": 9.36
+    },
+    {
+      "level": 18,
+      "building": "Tempio della Luce",
+      "cost": {
+        "Influsso Astrale": 1076,
+        "Cristalli Magici": 2152
+      },
+      "build_time_seconds": 11622,
+      "benefit_multiplier": 10.76
+    },
+    {
+      "level": 19,
+      "building": "Tempio della Luce",
+      "cost": {
+        "Influsso Astrale": 1237,
+        "Cristalli Magici": 2475
+      },
+      "build_time_seconds": 14108,
+      "benefit_multiplier": 12.38
+    },
+    {
+      "level": 20,
+      "building": "Tempio della Luce",
+      "cost": {
+        "Influsso Astrale": 1423,
+        "Cristalli Magici": 2846
+      },
+      "build_time_seconds": 17078,
+      "benefit_multiplier": 14.23
+    }
+  ],
+  "Fattoria Esotica": [
+    {
+      "level": 1,
+      "building": "Fattoria Esotica",
+      "cost": {
+        "Legname Incantato": 60,
+        "Viveri Esotici": 80
+      },
+      "build_time_seconds": 60,
+      "benefit_multiplier": 1.0
+    },
+    {
+      "level": 2,
+      "building": "Fattoria Esotica",
+      "cost": {
+        "Legname Incantato": 69,
+        "Viveri Esotici": 92
+      },
+      "build_time_seconds": 138,
+      "benefit_multiplier": 1.15
+    },
+    {
+      "level": 3,
+      "building": "Fattoria Esotica",
+      "cost": {
+        "Legname Incantato": 79,
+        "Viveri Esotici": 105
+      },
+      "build_time_seconds": 238,
+      "benefit_multiplier": 1.32
+    },
+    {
+      "level": 4,
+      "building": "Fattoria Esotica",
+      "cost": {
+        "Legname Incantato": 91,
+        "Viveri Esotici": 121
+      },
+      "build_time_seconds": 365,
+      "benefit_multiplier": 1.52
+    },
+    {
+      "level": 5,
+      "building": "Fattoria Esotica",
+      "cost": {
+        "Legname Incantato": 104,
+        "Viveri Esotici": 139
+      },
+      "build_time_seconds": 524,
+      "benefit_multiplier": 1.75
+    },
+    {
+      "level": 6,
+      "building": "Fattoria Esotica",
+      "cost": {
+        "Legname Incantato": 120,
+        "Viveri Esotici": 160
+      },
+      "build_time_seconds": 724,
+      "benefit_multiplier": 2.01
+    },
+    {
+      "level": 7,
+      "building": "Fattoria Esotica",
+      "cost": {
+        "Legname Incantato": 138,
+        "Viveri Esotici": 185
+      },
+      "build_time_seconds": 971,
+      "benefit_multiplier": 2.31
+    },
+    {
+      "level": 8,
+      "building": "Fattoria Esotica",
+      "cost": {
+        "Legname Incantato": 159,
+        "Viveri Esotici": 212
+      },
+      "build_time_seconds": 1276,
+      "benefit_multiplier": 2.66
+    },
+    {
+      "level": 9,
+      "building": "Fattoria Esotica",
+      "cost": {
+        "Legname Incantato": 183,
+        "Viveri Esotici": 244
+      },
+      "build_time_seconds": 1651,
+      "benefit_multiplier": 3.06
+    },
+    {
+      "level": 10,
+      "building": "Fattoria Esotica",
+      "cost": {
+        "Legname Incantato": 211,
+        "Viveri Esotici": 281
+      },
+      "build_time_seconds": 2110,
+      "benefit_multiplier": 3.52
+    },
+    {
+      "level": 11,
+      "building": "Fattoria Esotica",
+      "cost": {
+        "Legname Incantato": 242,
+        "Viveri Esotici": 323
+      },
+      "build_time_seconds": 2670,
+      "benefit_multiplier": 4.05
+    },
+    {
+      "level": 12,
+      "building": "Fattoria Esotica",
+      "cost": {
+        "Legname Incantato": 279,
+        "Viveri Esotici": 372
+      },
+      "build_time_seconds": 3349,
+      "benefit_multiplier": 4.65
+    },
+    {
+      "level": 13,
+      "building": "Fattoria Esotica",
+      "cost": {
+        "Legname Incantato": 321,
+        "Viveri Esotici": 428
+      },
+      "build_time_seconds": 4173,
+      "benefit_multiplier": 5.35
+    },
+    {
+      "level": 14,
+      "building": "Fattoria Esotica",
+      "cost": {
+        "Legname Incantato": 369,
+        "Viveri Esotici": 492
+      },
+      "build_time_seconds": 5168,
+      "benefit_multiplier": 6.15
+    },
+    {
+      "level": 15,
+      "building": "Fattoria Esotica",
+      "cost": {
+        "Legname Incantato": 424,
+        "Viveri Esotici": 566
+      },
+      "build_time_seconds": 6368,
+      "benefit_multiplier": 7.08
+    },
+    {
+      "level": 16,
+      "building": "Fattoria Esotica",
+      "cost": {
+        "Legname Incantato": 488,
+        "Viveri Esotici": 650
+      },
+      "build_time_seconds": 7811,
+      "benefit_multiplier": 8.14
+    },
+    {
+      "level": 17,
+      "building": "Fattoria Esotica",
+      "cost": {
+        "Legname Incantato": 561,
+        "Viveri Esotici": 748
+      },
+      "build_time_seconds": 9544,
+      "benefit_multiplier": 9.36
+    },
+    {
+      "level": 18,
+      "building": "Fattoria Esotica",
+      "cost": {
+        "Legname Incantato": 645,
+        "Viveri Esotici": 860
+      },
+      "build_time_seconds": 11622,
+      "benefit_multiplier": 10.76
+    },
+    {
+      "level": 19,
+      "building": "Fattoria Esotica",
+      "cost": {
+        "Legname Incantato": 742,
+        "Viveri Esotici": 990
+      },
+      "build_time_seconds": 14108,
+      "benefit_multiplier": 12.38
+    },
+    {
+      "level": 20,
+      "building": "Fattoria Esotica",
+      "cost": {
+        "Legname Incantato": 853,
+        "Viveri Esotici": 1138
+      },
+      "build_time_seconds": 17078,
+      "benefit_multiplier": 14.23
+    }
+  ],
+  "Centro di Evocazione": [
+    {
+      "level": 1,
+      "building": "Centro di Evocazione",
+      "cost": {
+        "Cristalli Magici": 200,
+        "Essenza Spirituale": 100
+      },
+      "build_time_seconds": 60,
+      "benefit_multiplier": 1.0
+    },
+    {
+      "level": 2,
+      "building": "Centro di Evocazione",
+      "cost": {
+        "Cristalli Magici": 229,
+        "Essenza Spirituale": 114
+      },
+      "build_time_seconds": 138,
+      "benefit_multiplier": 1.15
+    },
+    {
+      "level": 3,
+      "building": "Centro di Evocazione",
+      "cost": {
+        "Cristalli Magici": 264,
+        "Essenza Spirituale": 132
+      },
+      "build_time_seconds": 238,
+      "benefit_multiplier": 1.32
+    },
+    {
+      "level": 4,
+      "building": "Centro di Evocazione",
+      "cost": {
+        "Cristalli Magici": 304,
+        "Essenza Spirituale": 152
+      },
+      "build_time_seconds": 365,
+      "benefit_multiplier": 1.52
+    },
+    {
+      "level": 5,
+      "building": "Centro di Evocazione",
+      "cost": {
+        "Cristalli Magici": 349,
+        "Essenza Spirituale": 174
+      },
+      "build_time_seconds": 524,
+      "benefit_multiplier": 1.75
+    },
+    {
+      "level": 6,
+      "building": "Centro di Evocazione",
+      "cost": {
+        "Cristalli Magici": 402,
+        "Essenza Spirituale": 201
+      },
+      "build_time_seconds": 724,
+      "benefit_multiplier": 2.01
+    },
+    {
+      "level": 7,
+      "building": "Centro di Evocazione",
+      "cost": {
+        "Cristalli Magici": 462,
+        "Essenza Spirituale": 231
+      },
+      "build_time_seconds": 971,
+      "benefit_multiplier": 2.31
+    },
+    {
+      "level": 8,
+      "building": "Centro di Evocazione",
+      "cost": {
+        "Cristalli Magici": 532,
+        "Essenza Spirituale": 266
+      },
+      "build_time_seconds": 1276,
+      "benefit_multiplier": 2.66
+    },
+    {
+      "level": 9,
+      "building": "Centro di Evocazione",
+      "cost": {
+        "Cristalli Magici": 611,
+        "Essenza Spirituale": 305
+      },
+      "build_time_seconds": 1651,
+      "benefit_multiplier": 3.06
+    },
+    {
+      "level": 10,
+      "building": "Centro di Evocazione",
+      "cost": {
+        "Cristalli Magici": 703,
+        "Essenza Spirituale": 351
+      },
+      "build_time_seconds": 2110,
+      "benefit_multiplier": 3.52
+    },
+    {
+      "level": 11,
+      "building": "Centro di Evocazione",
+      "cost": {
+        "Cristalli Magici": 809,
+        "Essenza Spirituale": 404
+      },
+      "build_time_seconds": 2670,
+      "benefit_multiplier": 4.05
+    },
+    {
+      "level": 12,
+      "building": "Centro di Evocazione",
+      "cost": {
+        "Cristalli Magici": 930,
+        "Essenza Spirituale": 465
+      },
+      "build_time_seconds": 3349,
+      "benefit_multiplier": 4.65
+    },
+    {
+      "level": 13,
+      "building": "Centro di Evocazione",
+      "cost": {
+        "Cristalli Magici": 1070,
+        "Essenza Spirituale": 535
+      },
+      "build_time_seconds": 4173,
+      "benefit_multiplier": 5.35
+    },
+    {
+      "level": 14,
+      "building": "Centro di Evocazione",
+      "cost": {
+        "Cristalli Magici": 1230,
+        "Essenza Spirituale": 615
+      },
+      "build_time_seconds": 5168,
+      "benefit_multiplier": 6.15
+    },
+    {
+      "level": 15,
+      "building": "Centro di Evocazione",
+      "cost": {
+        "Cristalli Magici": 1415,
+        "Essenza Spirituale": 707
+      },
+      "build_time_seconds": 6368,
+      "benefit_multiplier": 7.08
+    },
+    {
+      "level": 16,
+      "building": "Centro di Evocazione",
+      "cost": {
+        "Cristalli Magici": 1627,
+        "Essenza Spirituale": 813
+      },
+      "build_time_seconds": 7811,
+      "benefit_multiplier": 8.14
+    },
+    {
+      "level": 17,
+      "building": "Centro di Evocazione",
+      "cost": {
+        "Cristalli Magici": 1871,
+        "Essenza Spirituale": 935
+      },
+      "build_time_seconds": 9544,
+      "benefit_multiplier": 9.36
+    },
+    {
+      "level": 18,
+      "building": "Centro di Evocazione",
+      "cost": {
+        "Cristalli Magici": 2152,
+        "Essenza Spirituale": 1076
+      },
+      "build_time_seconds": 11622,
+      "benefit_multiplier": 10.76
+    },
+    {
+      "level": 19,
+      "building": "Centro di Evocazione",
+      "cost": {
+        "Cristalli Magici": 2475,
+        "Essenza Spirituale": 1237
+      },
+      "build_time_seconds": 14108,
+      "benefit_multiplier": 12.38
+    },
+    {
+      "level": 20,
+      "building": "Centro di Evocazione",
+      "cost": {
+        "Cristalli Magici": 2846,
+        "Essenza Spirituale": 1423
+      },
+      "build_time_seconds": 17078,
+      "benefit_multiplier": 14.23
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Definizione effetti -->
+  <defs>
+    <linearGradient id="metalGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#B8B8B8;stop-opacity:1"/>
+      <stop offset="50%" style="stop-color:#E8E8E8;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#A8A8A8;stop-opacity:1"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Forma base del minerale -->
+  <path d="M50,80 L100,40 L150,80 L130,160 L70,160 Z"
+        fill="url(#metalGradient)"
+        stroke="#4A4A4A"
+        stroke-width="2"/>
+
+  <!-- Rune incise -->
+  <g stroke="#4169E1" stroke-width="2" filter="url(#glow)">
+    <path d="M80,70 L90,90 L70,90 Z" fill="none"/>
+    <path d="M110,100 L120,120 L100,120 Z" fill="none"/>
+    <path d="M90,130 L100,150 L80,150 Z" fill="none"/>
+  </g>
+
+  <!-- Riflessi cristallini -->
+  <g fill="#FFFFFF" opacity="0.6">
+    <path d="M60,90 L80,70 L90,80 Z"/>
+    <path d="M110,60 L130,80 L120,90 Z"/>
+    <path d="M90,110 L110,130 L100,140 Z"/>
+  </g>
+
+  <!-- Aura magica -->
+  <path d="M50,80 L100,40 L150,80 L130,160 L70,160 Z"
+        fill="none"
+        stroke="#1E90FF"
+        stroke-width="1"
+        opacity="0.5"
+        filter="url(#glow)"/>
+</svg>

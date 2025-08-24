@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Definizione effetti -->
+  <defs>
+    <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#87CEEB;stop-opacity:0.8"/>
+      <stop offset="100%" style="stop-color:#4169E1;stop-opacity:0.2"/>
+    </radialGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Sfera celeste -->
+  <circle cx="100" cy="100" r="60"
+          fill="url(#starGlow)"
+          filter="url(#glow)"/>
+
+  <!-- Orbite astrali -->
+  <g fill="none" stroke="#ADD8E6" stroke-width="1" opacity="0.6">
+    <ellipse cx="100" cy="100" rx="70" ry="40"
+             transform="rotate(30 100 100)"/>
+    <ellipse cx="100" cy="100" rx="65" ry="35"
+             transform="rotate(-30 100 100)"/>
+    <ellipse cx="100" cy="100" rx="75" ry="45"/>
+  </g>
+
+  <!-- Stelle e corpi celesti -->
+  <g fill="#FFFFFF" filter="url(#glow)">
+    <circle cx="80" cy="70" r="3"/>
+    <circle cx="120" cy="90" r="2"/>
+    <circle cx="90" cy="110" r="4"/>
+    <circle cx="110" cy="130" r="3"/>
+    <circle cx="100" cy="80" r="2"/>
+  </g>
+
+  <!-- Raggi cosmici -->
+  <g stroke="#87CEEB" stroke-width="2" opacity="0.7">
+    <line x1="70" y1="70" x2="60" y2="60"/>
+    <line x1="130" y1="70" x2="140" y2="60"/>
+    <line x1="70" y1="130" x2="60" y2="140"/>
+    <line x1="130" y1="130" x2="140" y2="140"/>
+  </g>
+
+  <!-- Energia cosmica -->
+  <g fill="none" stroke="#00BFFF" stroke-width="1" opacity="0.5">
+    <path d="M60,100 Q100,80 140,100"/>
+    <path d="M100,60 Q120,100 100,140"/>
+    <path d="M70,70 Q100,100 130,130"/>
+  </g>
+</svg>

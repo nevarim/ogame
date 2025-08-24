@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Sfondo con texture legno -->
+  <defs>
+    <pattern id="woodPattern" patternUnits="userSpaceOnUse" width="50" height="50">
+      <path d="M0,25 Q12.5,0 25,25 T50,25" fill="none" stroke="#8B4513" stroke-width="2" opacity="0.3"/>
+      <path d="M0,12.5 Q12.5,-12.5 25,12.5 T50,12.5" fill="none" stroke="#8B4513" stroke-width="2" opacity="0.2"/>
+      <path d="M0,37.5 Q12.5,12.5 25,37.5 T50,37.5" fill="none" stroke="#8B4513" stroke-width="2" opacity="0.2"/>
+    </pattern>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Tronco principale -->
+  <path d="M60,40 Q100,30 140,40 L150,160 Q100,170 50,160 Z" 
+        fill="#8B4513"/>
+  <path d="M60,40 Q100,30 140,40 L150,160 Q100,170 50,160 Z" 
+        fill="url(#woodPattern)"/>
+
+  <!-- Aura magica -->
+  <path d="M60,40 Q100,30 140,40 L150,160 Q100,170 50,160 Z" 
+        fill="none" stroke="#32CD32" stroke-width="3" 
+        filter="url(#glow)" opacity="0.6"/>
+
+  <!-- Rune magiche -->
+  <g fill="#FFD700" filter="url(#glow)">
+    <path d="M80,70 L90,80 L80,90 L70,80 Z"/>
+    <path d="M120,100 L130,110 L120,120 L110,110 Z"/>
+    <path d="M90,130 L100,140 L90,150 L80,140 Z"/>
+  </g>
+
+  <!-- Foglie magiche -->
+  <g fill="#228B22" filter="url(#glow)">
+    <path d="M70,50 Q80,40 90,50 T110,50" opacity="0.8"/>
+    <path d="M100,60 Q110,50 120,60 T140,60" opacity="0.8"/>
+    <path d="M80,140 Q90,130 100,140 T120,140" opacity="0.8"/>
+  </g>
+</svg>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="mineral" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#808080"/>
+      <stop offset="100%" style="stop-color:#4A4A4A"/>
+    </linearGradient>
+    <filter id="runicGlow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#runicGlow)">
+    <path d="M256 80 L356 180 L306 380 L206 380 L156 180 Z" fill="url(#mineral)"/>
+    <path d="M246 150 L266 170 L256 320 L236 320 L226 170 Z" fill="#B8860B" opacity="0.6"/>
+    <path d="M280 200 L300 220 L290 300 L270 300 L260 220 Z" fill="#B8860B" opacity="0.6"/>
+    <path d="M230 180 Q240 160 250 180" stroke="#FFD700" stroke-width="3" fill="none"/>
+    <path d="M270 220 Q280 200 290 220" stroke="#FFD700" stroke-width="3" fill="none"/>
+  </g>
+</svg>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="spirit" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFFFFF"/>
+      <stop offset="100%" style="stop-color:#E6E6FA"/>
+    </linearGradient>
+    <filter id="spiritGlow">
+      <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#spiritGlow)">
+    <path d="M256 76 C356 76 356 436 256 436 C156 436 156 76 256 76" fill="url(#spirit)" opacity="0.8"/>
+    <path d="M256 126 C316 126 316 386 256 386 C196 386 196 126 256 126" fill="#FFFFFF" opacity="0.4"/>
+    <circle cx="256" cy="196" r="30" fill="#FFFFFF" opacity="0.6"/>
+    <circle cx="256" cy="256" r="25" fill="#FFFFFF" opacity="0.5"/>
+    <circle cx="256" cy="316" r="20" fill="#FFFFFF" opacity="0.4"/>
+    <path d="M236 156 Q256 136 276 156" stroke="#E6E6FA" stroke-width="3" fill="none"/>
+    <path d="M236 356 Q256 376 276 356" stroke="#E6E6FA" stroke-width="3" fill="none"/>
+  </g>
+</svg>
