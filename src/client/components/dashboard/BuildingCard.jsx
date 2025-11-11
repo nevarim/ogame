@@ -46,7 +46,7 @@ const BuildingCard = ({ building }) => {
       </div>
 
       <div className="building-stats">
-        {Object.entries(resourceProduction).length > 0 && (
+        {resourceProduction && Object.entries(resourceProduction).length > 0 && (
           <div className="stat-section">
             <h4>Produzione</h4>
             {Object.entries(resourceProduction).map(([resource, amount]) => (
@@ -58,7 +58,7 @@ const BuildingCard = ({ building }) => {
           </div>
         )}
 
-        {Object.entries(resourceStorage).length > 0 && (
+        {resourceStorage && Object.entries(resourceStorage).length > 0 && (
           <div className="stat-section">
             <h4>Magazzino</h4>
             {Object.entries(resourceStorage).map(([resource, amount]) => (
@@ -74,7 +74,7 @@ const BuildingCard = ({ building }) => {
       <div className="building-requirements">
         <h4>Requisiti</h4>
         <div className="requirements-list">
-          {Object.entries(requirements.resources).map(([resource, amount]) => (
+          {requirements && requirements.resources && Object.entries(requirements.resources).map(([resource, amount]) => (
             <div key={resource} className="requirement-item">
               <span className={`resource-icon ${resource}`}></span>
               {resource}: {amount}

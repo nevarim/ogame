@@ -1,5 +1,5 @@
-const { DataTypes } = require('sequelize');
-const sequelize = require('../config/database');
+import { DataTypes } from 'sequelize';
+import { sequelize } from '../config/database.js';
 
 const PlayerResearch = sequelize.define('PlayerResearch', {
   id: {
@@ -15,7 +15,7 @@ const PlayerResearch = sequelize.define('PlayerResearch', {
       key: 'id'
     }
   },
-  researchId: {
+  research_id: {
     type: DataTypes.INTEGER,
     allowNull: false,
     references: {
@@ -23,27 +23,37 @@ const PlayerResearch = sequelize.define('PlayerResearch', {
       key: 'id'
     }
   },
-  livello: {
+  level: {
     type: DataTypes.INTEGER,
     defaultValue: 0
   },
-  inRicerca: {
+  is_researching: {
     type: DataTypes.BOOLEAN,
     defaultValue: false
   },
-  tempoInizioRicerca: {
-    type: DataTypes.DATE
+  research_start_time: {
+    type: DataTypes.DATE,
+    allowNull: true
   },
-  tempoFineRicerca: {
-    type: DataTypes.DATE
-  },
-  bonusAttivi: {
-    type: DataTypes.JSON,
-    defaultValue: []
+  research_end_time: {
+    type: DataTypes.DATE,
+    allowNull: true
   }
 }, {
   tableName: 'player_researches',
-  timestamps: true
+  timestamps: false
 });
 
-module.exports = PlayerResearch;
+// Definizione delle relazioni
+PlayerResearch.associate = (models) => {
+  PlayerResearch.belongsTo(models.Research, {
+    foreignKey: 'research_id',
+    as: 'Research'
+  });
+  PlayerResearch.belongsTo(models.Player, {
+    foreignKey: 'player_id',
+    as: 'Player'
+  });
+};
+
+export default PlayerResearch;

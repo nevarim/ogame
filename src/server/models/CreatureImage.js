@@ -1,5 +1,5 @@
-const { DataTypes } = require('sequelize');
-const sequelize = require('../config/database');
+import { DataTypes } from 'sequelize';
+import { sequelize } from '../config/database.js';
 
 const CreatureImage = sequelize.define('CreatureImage', {
   id: {
@@ -56,4 +56,4 @@ CreatureImage.associate = (models) => {
   });
 };
 
-module.exports = CreatureImage;
+export default CreatureImage;

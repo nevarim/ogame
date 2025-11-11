@@ -1,23 +1,53 @@
 import React, { useState, useEffect, useCallback } from 'react'
+import { useNavigate } from 'react-router-dom'
 import BuildingCard from './dashboard/BuildingCard'
 import TroopCard from './dashboard/TroopCard'
-import ResearchCard from './dashboard/ResearchCard'
+import TrainingQueue from './dashboard/TrainingQueue'
+import Research from './dashboard/Research'
 import MercenaryCard from './dashboard/MercenaryCard'
+import MagicalBeastCard from './dashboard/MagicalBeastCard'
+import CityManagement from './dashboard/CityManagement'
+import MercenaryMarket from './mercenary/MercenaryMarket'
+import AllianceManager from './alliance/AllianceManager'
+import AllianceChat from './AllianceChat'
+import PrivateMessages from './PrivateMessages'
+import Leaderboards from './Leaderboards'
+import UserProfile from './user/UserProfile'
+import LoadingSpinner from './common/LoadingSpinner'
+import NotificationCenter from './common/NotificationCenter'
+import notificationManager from '../utils/notifications'
+import { notificationService } from '../services/notificationService'
+import { websocketService } from '../services/websocketService'
 import ResourceService from '../services/resourceService'
+import TroopService from '../services/troopService'
+import MercenaryService from '../services/mercenaryService'
 import { mercenaryRaces } from '../data/mercenaryTroops'
 import './Dashboard.css'
 
 const Dashboard = () => {
+  const navigate = useNavigate()
   const [gameState, setGameState] = useState({
     resources: [],
-    buildings: [],
+    availableBuildings: [],
+    playerBuildings: [],
     troops: [],
-    research: []
+    availableTroops: [],
+    research: [],
+    magicalBeasts: [],
+    availableMercenaries: [],
+    playerMercenaries: []
   })
 
   const [activeSection, setActiveSection] = useState('buildings')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
+  const [isAdmin, setIsAdmin] = useState(false)
+
+  // Verifica se l'utente è admin
+  useEffect(() => {
+    const user = JSON.parse(localStorage.getItem('user') || '{}')
+    setIsAdmin(user.is_admin || false)
+  }, [])
 
     const handleGameUpdate = useCallback((newState) => {
     if (newState.resources && Array.isArray(newState.resources)) {
@@ -47,52 +77,166 @@ const Dashboard = () => {
     }
   }, [handleGameUpdate]);
 
-  useEffect(() => {
-    // Caricamento iniziale delle risorse
-    loadInitialResources();
-
-    // Disabilitato temporaneamente l'aggiornamento automatico e gli eventi socket.io
-    // per testare solo il caricamento iniziale
-    /*
-    socket.on('connect', () => {
-      console.log('Connesso al server di gioco');
-      loadInitialResources();
-    });
-
-    socket.on('disconnect', (reason) => {
-      console.log('Disconnesso dal server:', reason);
-      if (reason === 'io server disconnect') {
-        socket.connect();
-      }
-    });
-
-    socket.on('gameUpdate', handleGameUpdate);
-
-    // Aggiornamento periodico delle risorse
-    const updateInterval = setInterval(async () => {
-      try {
-        const response = await ResourceService.updateResources();
-        if (response.success && Array.isArray(response.data)) {
-          handleGameUpdate({ resources: response.data });
+  const loadPlayerBuildings = useCallback(async () => {
+    try {
+      const token = localStorage.getItem('token');
+      const response = await fetch('http://localhost:3000/api/buildings/player', {
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json'
         }
-      } catch (error) {
-        console.error('Errore nell\'aggiornamento delle risorse:', error);
+      });
+      
+      const data = await response.json();
+      if (data.success) {
+        setGameState(prevState => ({
+          ...prevState,
+          buildings: data.data
+        }));
       }
-    }, UPDATE_INTERVAL);
+    } catch (error) {
+      console.error('Errore nel caricamento degli edifici:', error);
+    }
+  }, []);
 
+  const loadAvailableBuildings = useCallback(async () => {
+    try {
+      const token = localStorage.getItem('token');
+      const response = await fetch('http://localhost:3000/api/buildings/available', {
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json'
+        }
+      });
+      
+      const data = await response.json();
+      if (data.success) {
+        setGameState(prevState => ({
+          ...prevState,
+          availableBuildings: data.data
+        }));
+      }
+    } catch (error) {
+      console.error('Errore nel caricamento degli edifici disponibili:', error);
+    }
+  }, []);
+
+  const loadAvailableTroops = useCallback(async () => {
+    try {
+      const token = localStorage.getItem('token');
+      const response = await fetch('http://localhost:3000/api/troops/available', {
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json'
+        }
+      });
+      
+      const data = await response.json();
+      if (data.success) {
+        setGameState(prevState => ({
+          ...prevState,
+          troops: data.data
+        }));
+      }
+    } catch (error) {
+      console.error('Errore nel caricamento delle truppe:', error);
+    }
+  }, []);
+
+  const loadAvailableMagicalBeasts = useCallback(async () => {
+    try {
+      const token = localStorage.getItem('token');
+      const response = await fetch('http://localhost:3000/api/magical-beasts/available', {
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json'
+        }
+      });
+      
+      const data = await response.json();
+      if (data.success) {
+        setGameState(prevState => ({
+          ...prevState,
+          magicalBeasts: data.data
+        }));
+      }
+    } catch (error) {
+      console.error('Errore nel caricamento dei magical beasts:', error);
+    }
+  }, []);
+
+  const loadAvailableMercenaries = useCallback(async () => {
+    try {
+      const response = await MercenaryService.getAvailableMercenaryTroops();
+      if (response.success) {
+        setGameState(prevState => ({
+          ...prevState,
+          availableMercenaries: response.data
+        }));
+      }
+    } catch (error) {
+      console.error('Errore nel caricamento dei mercenari:', error);
+    }
+  }, []);
+
+  const loadPlayerMercenaries = useCallback(async () => {
+    try {
+      const response = await MercenaryService.getPlayerMercenaryTroops();
+      if (response.success) {
+        setGameState(prevState => ({
+          ...prevState,
+          playerMercenaries: response.data
+        }));
+      }
+    } catch (error) {
+      console.error('Errore nel caricamento dei mercenari del giocatore:', error);
+    }
+  }, []);
+
+  useEffect(() => {
+    // Caricamento iniziale dei dati
+    loadInitialResources();
+    loadPlayerBuildings();
+    loadAvailableBuildings();
+    loadAvailableTroops();
+    loadAvailableMagicalBeasts();
+    loadAvailableMercenaries();
+    loadPlayerMercenaries();
+
+    // Initialize notification services
+    const initializeNotifications = async () => {
+      try {
+        // Connect to WebSocket server
+        await websocketService.connect()
+        
+        // Initialize notification service
+        await notificationService.initialize()
+        
+        console.log('Notification services initialized successfully')
+      } catch (error) {
+        console.error('Failed to initialize notification services:', error)
+        notificationManager.error('Errore di connessione alle notifiche')
+      }
+    }
+    
+    initializeNotifications()
+
+    // Cleanup on unmount
     return () => {
-      socket.off('connect');
-      socket.off('disconnect');
-      socket.off('gameUpdate', handleGameUpdate);
-      clearInterval(updateInterval);
-    };
-    */
-  }, [loadInitialResources, handleGameUpdate])
+      websocketService.disconnect()
+      notificationService.cleanup()
+    }
+  }, [loadInitialResources, loadPlayerBuildings, loadAvailableTroops, loadAvailableMagicalBeasts, loadAvailableMercenaries, loadPlayerMercenaries, handleGameUpdate])
 
   return (
     <div className="game-container">
       <header className="game-header medieval-theme">
-        <h1>Regno Fantasy</h1>
+        <div className="header-content">
+          <h1>Regno Fantasy</h1>
+          <div className="header-actions">
+            <NotificationCenter />
+          </div>
+        </div>
         {loading ? (
           <div className="loading-message">Caricamento risorse in corso...</div>
         ) : error ? (
@@ -149,20 +293,75 @@ const Dashboard = () => {
             Ricerche
           </button>
           <button 
+            className={`nav-button magical-beasts ${activeSection === 'magical-beasts' ? 'active' : ''}`}
+            onClick={() => setActiveSection('magical-beasts')}
+          >
+            Creature Magiche
+          </button>
+          <button 
+            className={`nav-button cities ${activeSection === 'cities' ? 'active' : ''}`}
+            onClick={() => setActiveSection('cities')}
+          >
+            Città
+          </button>
+          <button 
             className={`nav-button market ${activeSection === 'market' ? 'active' : ''}`}
             onClick={() => setActiveSection('market')}
           >
             Mercato
           </button>
+          <button 
+            className={`nav-button alliances ${activeSection === 'alliances' ? 'active' : ''}`}
+            onClick={() => setActiveSection('alliances')}
+          >
+            Alleanze
+          </button>
+          <button 
+            className={`nav-button alliance-chat ${activeSection === 'alliance-chat' ? 'active' : ''}`}
+            onClick={() => setActiveSection('alliance-chat')}
+          >
+            Chat Alleanza
+          </button>
+          <button 
+            className={`nav-button private-messages ${activeSection === 'private-messages' ? 'active' : ''}`}
+            onClick={() => setActiveSection('private-messages')}
+          >
+            💬 Messaggi Privati
+          </button>
+          <button 
+            className={`nav-button leaderboards ${activeSection === 'leaderboards' ? 'active' : ''}`}
+            onClick={() => setActiveSection('leaderboards')}
+          >
+            🏆 Classifiche
+          </button>
+          <button 
+            className={`nav-button profile ${activeSection === 'profile' ? 'active' : ''}`}
+            onClick={() => setActiveSection('profile')}
+          >
+            👤 Profilo
+          </button>
+          {isAdmin && (
+            <button 
+              className="nav-button admin"
+              onClick={() => navigate('/admin')}
+              title="Pannello di Amministrazione"
+            >
+              🛡️ Admin
+            </button>
+          )}
         </nav>
 
         {activeSection === 'buildings' && (
           <section className="buildings-section">
-            <h2>Edifici del Regno</h2>
+            <h2>Edifici Disponibili</h2>
             <div className="buildings-grid">
-              {gameState.buildings.map(building => (
-                <BuildingCard key={building.id} building={building} />
-              ))}
+              {gameState.availableBuildings.length > 0 ? (
+                gameState.availableBuildings.map(building => (
+                  <BuildingCard key={building.id} building={building} />
+                ))
+              ) : (
+                <div className="no-buildings">Nessun edificio disponibile per la tua razza</div>
+              )}
             </div>
           </section>
         )}
@@ -170,48 +369,100 @@ const Dashboard = () => {
         {activeSection === 'troops' && (
           <section className="troops-section">
             <h2>Truppe del Regno</h2>
+            
+            <TrainingQueue />
+            
             <div className="troops-grid">
               {gameState.troops.map(troop => (
-                <TroopCard key={troop.id} troop={troop} />
+                <TroopCard 
+                  key={troop.id} 
+                  troop={troop} 
+                  onTrainingUpdate={() => {
+                    loadAvailableTroops();
+                    handleGameUpdate();
+                  }}
+                />
               ))}
             </div>
           </section>
         )}
 
         {activeSection === 'research' && (
-          <section className="research-section">
-            <h2>Ricerche Arcane</h2>
-            <div className="research-grid">
-              {gameState.research.map(research => (
-                <ResearchCard key={research.id} research={research} />
+          <Research />
+        )}
+
+        {activeSection === 'magical-beasts' && (
+          <section className="magical-beasts-section">
+            <h2>Creature Magiche del Regno</h2>
+            <div className="magical-beasts-grid">
+              {gameState.magicalBeasts.map(beast => (
+                <MagicalBeastCard key={beast.id} magicalBeast={beast} />
               ))}
             </div>
           </section>
         )}
 
-        {activeSection === 'market' && (
-          <section className="market-section">
-            <h2>Mercato del Regno - Truppe Mercenarie</h2>
-            <div className="market-content">
-              {Object.entries(mercenaryRaces).map(([raceId, race]) => (
-                <div key={raceId} className="mercenary-race-section">
-                  <h3 className="race-title">
-                    {race.icon} {race.name}
-                  </h3>
-                  <p className="race-description">{race.description}</p>
-                  <div className="mercenary-troops-grid">
-                    {race.troops.map(troop => (
-                      <MercenaryCard 
-                        key={troop.id} 
-                        mercenary={troop} 
-                        race={race}
-                      />
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
+        {activeSection === 'cities' && (
+          <section className="cities-section fade-in">
+            <CityManagement />
           </section>
+        )}
+
+        {activeSection === 'market' && (
+          <section className="market-section fade-in">
+            <MercenaryMarket 
+              availableMercenaries={gameState.availableMercenaries}
+              playerMercenaries={gameState.playerMercenaries}
+              onRecruitmentUpdate={() => {
+                loadAvailableMercenaries();
+                loadPlayerMercenaries();
+                notificationManager.success('Mercenari aggiornati con successo!');
+              }}
+            />
+          </section>
+        )}
+
+        {activeSection === 'alliances' && (
+          <section className="alliances-section fade-in">
+            <AllianceManager />
+          </section>
+        )}
+
+        {activeSection === 'alliance-chat' && (
+          <section className="alliance-chat-section fade-in">
+            <AllianceChat 
+              allianceId={JSON.parse(localStorage.getItem('user') || '{}').alliance_id}
+              playerId={JSON.parse(localStorage.getItem('user') || '{}').id}
+            />
+          </section>
+        )}
+
+        {activeSection === 'private-messages' && (
+          <section className="private-messages-section fade-in">
+            <PrivateMessages 
+              playerId={JSON.parse(localStorage.getItem('user') || '{}').id}
+            />
+          </section>
+        )}
+
+        {activeSection === 'leaderboards' && (
+          <section className="leaderboards-section fade-in">
+            <Leaderboards />
+          </section>
+        )}
+
+        {activeSection === 'profile' && (
+          <section className="profile-section fade-in">
+            <UserProfile />
+          </section>
+        )}
+
+        {loading && (
+          <LoadingSpinner 
+            overlay={true} 
+            text="Caricamento dashboard..." 
+            type="orbit"
+          />
         )}
       </main>
     </div>

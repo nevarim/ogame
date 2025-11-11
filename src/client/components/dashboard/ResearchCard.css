@@ -1,10 +1,13 @@
 .research-card {
-  background: rgba(44, 24, 16, 0.95);
+  background: linear-gradient(135deg, #2c1810 0%, #1a0f08 100%);
   border: 2px solid #8b4513;
-  border-radius: 8px;
-  padding: 1.5rem;
-  color: #e8d5b5;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+  color: #f4e4bc;
+  font-family: 'Cinzel', serif;
+  height: fit-content;
   position: relative;
 }
 
@@ -138,24 +141,98 @@
   border-top: 1px solid rgba(139, 69, 19, 0.3);
 }
 
+.research-actions {
+  margin-top: 20px;
+}
+
 .research-button {
   width: 100%;
-  padding: 0.8rem;
-  margin-top: 1rem;
-  background: linear-gradient(to bottom, #8b4513, #5c2d0e);
-  border: 1px solid #ffd700;
-  border-radius: 4px;
-  color: #e8d5b5;
-  font-family: 'Cinzel', serif;
+  padding: 12px;
+  background: linear-gradient(135deg, #228b22 0%, #006400 100%);
+  border: 2px solid #228b22;
+  border-radius: 8px;
+  color: #f4e4bc;
+  font-size: 1rem;
+  font-weight: bold;
   cursor: pointer;
   transition: all 0.3s ease;
+  font-family: 'Cinzel', serif;
+}
+
+.cancel-button {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #8b0000 0%, #660000 100%);
+  border: 2px solid #8b0000;
+  border-radius: 8px;
+  color: #f4e4bc;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Cinzel', serif;
 }
 
 .research-button:hover:not(:disabled) {
-  background: linear-gradient(to bottom, #a0522d, #8b4513);
+  background: linear-gradient(135deg, #32cd32 0%, #228b22 100%);
+  border-color: #32cd32;
   transform: translateY(-2px);
-  box-shadow: 0 2px 8px rgba(255, 215, 0, 0.3);
+  box-shadow: 0 4px 12px rgba(34, 139, 34, 0.4);
 }
+
+.cancel-button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #a00000 0%, #8b0000 100%);
+  border-color: #a00000;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(139, 0, 0, 0.4);
+}
+
+.research-button:disabled,
+.cancel-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.research-progress {
+  margin: 15px 0;
+  padding: 15px;
+  background: rgba(34, 139, 34, 0.2);
+  border-radius: 8px;
+  border: 1px solid #228b22;
+}
+
+.research-progress .progress-bar {
+  width: 100%;
+  height: 20px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #228b22;
+  margin-bottom: 10px;
+}
+
+.research-progress .progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #32cd32 0%, #90ee90 100%);
+  transition: width 0.3s ease;
+  border-radius: 10px;
+}
+
+.research-progress .progress-text {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #90ee90;
+  font-weight: 500;
+}
+
+.building-icon,
+.research-icon {
+  margin-right: 5px;
+}
+
+
 
 .research-button:disabled {
   opacity: 0.6;

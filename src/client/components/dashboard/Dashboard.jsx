@@ -19,7 +19,7 @@ const Dashboard = () => {
 
   const fetchResourcesMetadata = async () => {
     try {
-      const response = await fetch('/api/resources/metadata', {
+      const response = await fetch('http://localhost:3000/api/resources/metadata', {
         headers: {
           'Authorization': `Bearer ${localStorage.getItem('token')}`
         }
@@ -87,6 +87,18 @@ const Dashboard = () => {
         <header className="game-header">
           <h1>REGNO FANTASY</h1>
           <div className="game-navigation">
+            <button
+              onClick={() => navigate('/market')}
+              className="nav-button market-button"
+            >
+              🏪 Mercato
+            </button>
+            <button
+              onClick={() => navigate('/territories')}
+              className="nav-button territories-button"
+            >
+              🗺️ Territori
+            </button>
             <button
               onClick={() => {
                 localStorage.removeItem('token');

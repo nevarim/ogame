@@ -54,6 +54,9 @@ const Race = sequelize.define('Race', {
       }
     }
   }
+}, {
+  tableName: 'races',
+  timestamps: false
 });
 
 export default Race;

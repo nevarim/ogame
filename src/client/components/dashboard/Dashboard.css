@@ -39,6 +39,53 @@
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
 }
 
+.game-navigation {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.nav-button {
+  background: var(--secondary-color);
+  color: var(--text-color);
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'Cinzel', serif;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: 2px solid var(--accent-color);
+}
+
+.nav-button:hover {
+  background: var(--accent-color);
+  color: var(--background-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.market-button {
+  background: linear-gradient(135deg, #e67e22, #d35400);
+  border-color: #f39c12;
+}
+
+.market-button:hover {
+  background: linear-gradient(135deg, #f39c12, #e67e22);
+  border-color: #f1c40f;
+}
+
+.territories-button {
+  background: linear-gradient(135deg, #8e44ad, #9b59b6);
+  border-color: #a569bd;
+}
+
+.territories-button:hover {
+  background: linear-gradient(135deg, #9b59b6, #bb6bd9);
+  border-color: #d2b4de;
+}
+
 .logout-button {
   background: var(--secondary-color);
   color: var(--text-color);

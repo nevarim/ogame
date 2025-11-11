@@ -1,4 +1,4 @@
-import { Sequelize } from 'sequelize';
+import { Sequelize, DataTypes } from 'sequelize';
 
 const sequelize = new Sequelize('waynar', 'waynar_user', 'Passw0rd', {
   host: 'localhost',
@@ -12,4 +12,4 @@ const sequelize = new Sequelize('waynar', 'waynar_user', 'Passw0rd', {
   }
 });
 
-export { sequelize };
+export { sequelize, DataTypes };

@@ -1,10 +1,56 @@
-const axios = require('axios');
-const CreatureImage = require('../models/CreatureImage');
+import axios from 'axios';
+import CreatureImage from '../models/CreatureImage.js';
+import 'dotenv/config';
 
 class AIImageService {
   constructor() {
-    this.apiKey = process.env.CIVITAI_API_KEY;
-    this.baseUrl = 'https://api.civitai.com/v1';
+    this.openaiApiKey = process.env.OPENAI_API_KEY;
+    this.openaiBaseUrl = 'https://api.openai.com/v1';
+  }
+
+  // Metodo principale per generare immagini con DALL-E
+  async generateImage(prompt, options = {}) {
+    try {
+      const {
+        size = '1024x1024',
+        quality = 'standard',
+        style = 'vivid',
+        n = 1
+      } = options;
+
+      const response = await axios.post(`${this.openaiBaseUrl}/images/generations`, {
+        model: 'dall-e-3',
+        prompt,
+        size,
+        quality,
+        style,
+        n
+      }, {
+        headers: {
+          'Authorization': `Bearer ${this.openaiApiKey}`,
+          'Content-Type': 'application/json'
+        }
+      });
+
+      if (response.data && response.data.data && response.data.data.length > 0) {
+        return {
+          success: true,
+          imageUrl: response.data.data[0].url,
+          revisedPrompt: response.data.data[0].revised_prompt
+        };
+      }
+
+      return {
+        success: false,
+        error: 'Nessuna immagine generata'
+      };
+    } catch (error) {
+      console.error('Errore nella generazione immagine DALL-E:', error.response?.data || error.message);
+      return {
+        success: false,
+        error: error.response?.data?.error?.message || error.message
+      };
+    }
   }
 
   async generaImmagineCreatura(creature, parametri = {}) {
@@ -16,45 +62,50 @@ class AIImageService {
       const immagineRecord = await CreatureImage.create({
         creatureId: creature.id,
         promptUsato: prompt,
-        modelloIA: parametri.modello || 'stable-diffusion',
+        modelloIA: 'dall-e-3',
         parametriGenerazione: parametri,
         stato: 'in_generazione'
       });
 
-      // Configura la richiesta all'API di Civitai
-      const response = await axios.post(`${this.baseUrl}/images/generate`, {
-        prompt,
-        model: parametri.modello,
-        ...parametri
-      }, {
-        headers: {
-          'Authorization': `Bearer ${this.apiKey}`,
-          'Content-Type': 'application/json'
-        }
+      // Usa il nuovo metodo generateImage con DALL-E
+      const imageResult = await this.generateImage(prompt, {
+        size: parametri.size || '1024x1024',
+        quality: parametri.quality || 'standard',
+        style: parametri.style || 'vivid'
       });
 
-      // Aggiorna il record con l'URL dell'immagine generata
-      await immagineRecord.update({
-        imageUrl: response.data.url,
-        stato: 'completato',
-        metadati: response.data
-      });
-
-      return immagineRecord;
-    } catch (error) {
-      console.error('Errore nella generazione dell\'immagine:', error);
-      
-      // Aggiorna lo stato in caso di errore
-      if (immagineRecord) {
+      if (imageResult.success) {
+        // Aggiorna il record con l'URL dell'immagine generata
         await immagineRecord.update({
-          stato: 'errore',
-          metadati: { error: error.message }
+          imageUrl: imageResult.imageUrl,
+          stato: 'completato',
+          metadati: {
+            revisedPrompt: imageResult.revisedPrompt,
+            originalPrompt: prompt
+          }
         });
-      }
-      
-      throw error;
-    }
-  }
+        return immagineRecord;
+      } else {
+        // Aggiorna lo stato in caso di errore
+         await immagineRecord.update({
+           stato: 'errore',
+           metadati: { error: imageResult.error }
+         });
+         throw new Error(imageResult.error);
+       }
+     } catch (error) {
+       console.error('Errore nella generazione dell\'immagine:', error);
+       
+       // Aggiorna lo stato in caso di errore se il record esiste
+       if (typeof immagineRecord !== 'undefined') {
+         await immagineRecord.update({
+           stato: 'errore',
+           metadati: { error: error.message }
+         });
+       }
+       throw error;
+     }
+   }
 
   creaPromptCreatura(creature) {
     // Costruisce un prompt dettagliato basato sulle caratteristiche della creatura
@@ -88,4 +139,4 @@ class AIImageService {
   }
 }
 
-module.exports = new AIImageService();
+export default new AIImageService();

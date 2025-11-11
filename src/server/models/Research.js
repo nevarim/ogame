@@ -1,5 +1,5 @@
-const { DataTypes } = require('sequelize');
-const sequelize = require('../config/database');
+import { DataTypes } from 'sequelize';
+import { sequelize } from '../config/database.js';
 
 const Research = sequelize.define('Research', {
   id: {
@@ -11,64 +11,41 @@ const Research = sequelize.define('Research', {
     type: DataTypes.STRING,
     allowNull: false
   },
-  race: {
-    type: DataTypes.ENUM('umani', 'elfi', 'nani', 'halfling', 'gnomi', 'mezzelfi', 'mezzorchi'),
-    allowNull: false
-  },
-  category: {
-    type: DataTypes.ENUM('economia', 'militare', 'magia', 'difesa', 'specializzazione'),
-    allowNull: false
-  },
-  level: {
-    type: DataTypes.INTEGER,
-    defaultValue: 0,
-    max: 10
-  },
   description: {
     type: DataTypes.TEXT
   },
-  effects: {
-    type: DataTypes.JSON,
-    defaultValue: {}
+  prerequisites: {
+    type: DataTypes.JSON
   },
-  requirements: {
-    type: DataTypes.JSON,
-    defaultValue: {
-      resources: {},
-      buildings: [],
-      research: []
-    }
-  },
-  researchTime: {
-    type: DataTypes.INTEGER,
-    allowNull: false
-  },
-  status: {
-    type: DataTypes.ENUM('inactive', 'researching', 'completed'),
-    defaultValue: 'inactive'
-  },
-  researchStartTime: {
-    type: DataTypes.DATE
-  },
-  player_id: {
+  race_id: {
     type: DataTypes.INTEGER,
     allowNull: false,
     references: {
-      model: 'Players',
+      model: 'races',
       key: 'id'
     }
   }
 }, {
   tableName: 'researches',
-  timestamps: true
+  timestamps: true,
+  createdAt: 'created_at',
+  updatedAt: 'updated_at'
 });
 
 // Definizione delle relazioni
 Research.associate = (models) => {
-  Research.belongsTo(models.Player, {
-    foreignKey: 'player_id',
-    as: 'owner'
+  Research.belongsTo(models.Race, {
+    foreignKey: 'race_id',
+    as: 'race'
+  });
+  Research.hasMany(models.PlayerResearch, {
+    foreignKey: 'research_id',
+    as: 'playerResearches'
+  });
+  Research.hasMany(models.ResearchCost, {
+    foreignKey: 'research_id',
+    as: 'costs'
   });
 };
 
-module.exports = Research;
+export default Research;

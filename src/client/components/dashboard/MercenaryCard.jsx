@@ -1,13 +1,29 @@
-import React from 'react';
+import React, { useState } from 'react';
+import MercenaryService from '../../services/mercenaryService';
 import './TroopCard.css';
 
-const MercenaryCard = ({ mercenary, race }) => {
+const MercenaryCard = ({ mercenary, race, onRecruitmentUpdate }) => {
+  const [isRecruiting, setIsRecruiting] = useState(false);
+  const [recruitmentQuantity, setRecruitmentQuantity] = useState(1);
+  
+  // Supporta sia dati statici che dati dal database
   const {
     name,
-    tipo,
-    statistiche,
-    costo,
-    abilitaSpeciali
+    tipo = mercenary.tipo || mercenary.type,
+    statistiche = mercenary.statistiche || {
+      attacco: mercenary.attack_stat,
+      difesa: mercenary.defense_stat,
+      velocita: mercenary.speed_stat,
+      carico: mercenary.cargo_stat
+    },
+    costo = mercenary.costo || {
+      risorse: mercenary.costs ? mercenary.costs.reduce((acc, cost) => {
+        acc[cost.resource.name.toLowerCase()] = cost.base_cost;
+        return acc;
+      }, {}) : {},
+      tempo: mercenary.training_time || 0
+    },
+    abilitaSpeciali = mercenary.abilitaSpeciali || (mercenary.special_abilities ? JSON.parse(mercenary.special_abilities) : [])
   } = mercenary;
 
   const getTipoIcon = () => {
@@ -26,6 +42,33 @@ const MercenaryCard = ({ mercenary, race }) => {
     const hours = Math.floor(minutes / 60);
     const remainingMinutes = minutes % 60;
     return `${hours}h ${remainingMinutes}m`;
+  };
+
+  const handleRecruitment = async () => {
+    if (!mercenary.id) {
+      alert('Questo mercenario non è ancora disponibile per il reclutamento.');
+      return;
+    }
+
+    setIsRecruiting(true);
+    try {
+      const response = await MercenaryService.recruitMercenaryTroops(mercenary.id, recruitmentQuantity);
+      
+      if (response.success) {
+        alert(`Hai reclutato con successo ${recruitmentQuantity} ${name}!`);
+        setRecruitmentQuantity(1);
+        if (onRecruitmentUpdate) {
+          onRecruitmentUpdate();
+        }
+      } else {
+        alert(`Errore nel reclutamento: ${response.error}`);
+      }
+    } catch (error) {
+      console.error('Errore nel reclutamento:', error);
+      alert('Errore di connessione durante il reclutamento.');
+    } finally {
+      setIsRecruiting(false);
+    }
   };
 
   return (
@@ -82,21 +125,44 @@ const MercenaryCard = ({ mercenary, race }) => {
       <div className="troop-requirements">
         <h4>Costo di Reclutamento</h4>
         <div className="requirements-list">
-          {Object.entries(costo.risorse).map(([risorsa, quantita]) => (
+          {costo.risorse && Object.entries(costo.risorse).map(([risorsa, quantita]) => (
             <div key={risorsa} className="requirement-item">
               <span className={`resource-icon ${risorsa}`}></span>
               {risorsa}: {quantita}
             </div>
           ))}
+          {!costo.risorse && (
+            <div className="requirement-item">
+              <span>Costi non disponibili</span>
+            </div>
+          )}
           <div className="training-time">
             Tempo: {formatTime(costo.tempo)}
           </div>
         </div>
       </div>
 
-      <button className="recruit-button">
-        Recluta Mercenario
-      </button>
+      <div className="recruitment-section">
+        <div className="quantity-selector">
+          <label htmlFor={`quantity-${mercenary.id}`}>Quantità:</label>
+          <input
+            id={`quantity-${mercenary.id}`}
+            type="number"
+            min="1"
+            max="10"
+            value={recruitmentQuantity}
+            onChange={(e) => setRecruitmentQuantity(parseInt(e.target.value) || 1)}
+            disabled={isRecruiting}
+          />
+        </div>
+        <button 
+          className="recruit-button"
+          onClick={handleRecruitment}
+          disabled={isRecruiting}
+        >
+          {isRecruiting ? 'Reclutando...' : 'Recluta Mercenario'}
+        </button>
+      </div>
     </div>
   );
 };

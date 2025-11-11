@@ -1,24 +1,16 @@
+import 'dotenv/config';
 import express from 'express';
 import { createServer } from 'http';
 import { Server } from 'socket.io';
-import sequelize from './config/database.js';
+import { sequelize } from './config/database.js';
 import cors from 'cors';
 import authRoutes from './routes/auth.js';
-import { initializeDatabase } from './config/initDb.js';
+import raceRoutes from './routes/races.js';
+import initializeDatabase from './config/initDb.js';
 
 // Importazione di tutti i modelli
-import Player from './models/Player.js';
-import Building from './models/Building.js';
-import Resource from './models/Resource.js';
-import Race from './models/Race.js';
-import Research from './models/Research.js';
-import Troop from './models/Troop.js';
-import PlayerResource from './models/PlayerResource.js';
-import MagicalBeast from './models/MagicalBeast.js';
-import PlayerMagicalBeast from './models/PlayerMagicalBeast.js';
-import PlayerTroop from './models/PlayerTroop.js';
-import PlayerResearch from './models/PlayerResearch.js';
-import PlayerBuilding from './models/PlayerBuilding.js';
+// Import models to ensure they are loaded
+import './models/index.js';
 
 const app = express();
 const httpServer = createServer(app);
@@ -32,8 +24,50 @@ app.use(express.json());
 
 // Routes
 app.use('/api/auth', authRoutes);
+app.use('/api/races', raceRoutes);
 import resourceRoutes from './routes/resourceRoutes.js';
 app.use('/api/resources', resourceRoutes);
+import buildingRoutes from './routes/buildingRoutes.js';
+import constructionQueueRoutes from './routes/constructionQueueRoutes.js';
+import buildingBonusRoutes from './routes/buildingBonusRoutes.js';
+import troopRoutes from './routes/troopRoutes.js';
+import troopTrainingQueueRoutes from './routes/troopTrainingQueueRoutes.js';
+import magicalBeastRoutes from './routes/magicalBeastRoutes.js';
+import cityRoutes from './routes/cities.js';
+import researchRoutes from './routes/researchRoutes.js';
+import mercenaryTroopRoutes from './routes/mercenaryTroopRoutes.js';
+import combatRoutes from './routes/combatRoutes.js';
+import notificationRoutes from './routes/notificationRoutes.js';
+import territoryRoutes from './routes/territories.js';
+import adminRoutes from './routes/adminRoutes.js';
+import allianceRoutes from './routes/allianceRoutes.js';
+import chatRoutes from './routes/chatRoutes.js';
+import leaderboardRoutes from './routes/leaderboardRoutes.js';
+import userRoutes from './routes/userRoutes.js';
+import achievementRoutes from './routes/achievementRoutes.js';
+app.use('/api/buildings', buildingRoutes);
+app.use('/api/construction-queue', constructionQueueRoutes);
+app.use('/api/building-bonus', buildingBonusRoutes);
+app.use('/api/troops', troopRoutes);
+app.use('/api/troop-training-queue', troopTrainingQueueRoutes);
+app.use('/api/cities', cityRoutes);
+app.use('/api/magical-beasts', magicalBeastRoutes);
+app.use('/api/research', researchRoutes);
+app.use('/api/mercenary-troops', mercenaryTroopRoutes);
+app.use('/api/combat', combatRoutes);
+app.use('/api/notifications', notificationRoutes);
+app.use('/api/territories', territoryRoutes);
+app.use('/api/admin', adminRoutes);
+app.use('/api/alliances', allianceRoutes);
+app.use('/api/chat', chatRoutes);
+app.use('/api/leaderboard', leaderboardRoutes);
+app.use('/api/user', userRoutes);
+app.use('/api/achievements', achievementRoutes);
+
+// Importa il game loop service
+import gameLoopService from './services/gameLoopService.js';
+// Importa il WebSocket server
+import websocketServer from './websocket/websocketServer.js';
 
 const io = new Server(httpServer, {
   cors: {
@@ -46,63 +80,44 @@ const io = new Server(httpServer, {
 initializeDatabase()
   .then(() => {
     console.log('Database inizializzato con successo');
+    
+    // Avvia il game loop dopo l'inizializzazione del database
+    gameLoopService.start();
+    console.log('Game loop service avviato');
+    
+    // Inizializza il WebSocket server
+    websocketServer.init(httpServer);
+    console.log('WebSocket server inizializzato');
   })
   .catch(err => {
     console.error('Errore durante l\'inizializzazione del database:', err);
   });
 
-// Definizione delle relazioni tra i modelli
-Object.values(sequelize.models).forEach(model => {
-  if (typeof model.associate === 'function') {
-    model.associate(sequelize.models);
-  }
+// Models and associations are handled in models/index.js
+
+// Integrazione con il game loop per le notifiche
+gameLoopService.on('resourceUpdate', (userId, resources) => {
+  websocketServer.sendResourceUpdate(userId, resources);
 });
 
-// Gestione delle connessioni WebSocket
+gameLoopService.on('buildingComplete', (userId, building) => {
+  websocketServer.sendBuildingComplete(userId, building);
+});
+
+gameLoopService.on('troopComplete', (userId, troop) => {
+  websocketServer.sendTroopComplete(userId, troop);
+});
+
+gameLoopService.on('researchComplete', (userId, research) => {
+  websocketServer.sendResearchComplete(userId, research);
+});
+
+// Mantieni Socket.IO per compatibilità con il codice esistente
 io.on('connection', (socket) => {
-  console.log('Nuovo client connesso');
-
-  // Invia aggiornamenti dello stato del gioco solo quando ci sono cambiamenti effettivi
-  const gameInterval = setInterval(async () => {
-    try {
-      const playerResources = await PlayerResource.findAll({
-        include: [{
-          model: Resource,
-          as: 'resource',
-          attributes: ['name', 'type', 'imageUrl']
-        }]
-      });
-
-      if (playerResources && playerResources.length > 0) {
-        socket.emit('gameUpdate', {
-          resources: playerResources.map(pr => {
-            if (!pr.resource) {
-              console.warn(`Risorsa non trovata per PlayerResource ID: ${pr.id}`);
-              return null;
-            }
-            return {
-              id: pr.id,
-              resource: {
-                name: pr.resource.name,
-                type: pr.resource.type,
-                imageUrl: pr.resource.imageUrl
-              },
-              quantity: pr.quantity
-            };
-          }).filter(Boolean),
-          buildings: [],
-          troops: [],
-          research: []
-        });
-      }
-    } catch (error) {
-      console.error('Errore durante l\'aggiornamento del gioco:', error);
-    }
-  }, 5000);
-
+  console.log('Socket.IO client connesso (legacy)');
+  
   socket.on('disconnect', () => {
-    clearInterval(gameInterval);
-    console.log('Client disconnesso');
+    console.log('Socket.IO client disconnesso');
   });
 });
 

@@ -162,10 +162,40 @@
   color: #ffd700;
 }
 
+.training-controls {
+  margin-top: 1rem;
+}
+
+.quantity-selector {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.8rem;
+}
+
+.quantity-selector label {
+  color: #e8d5b5;
+  font-size: 0.9rem;
+}
+
+.quantity-input {
+  width: 60px;
+  padding: 0.4rem;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid #8b4513;
+  border-radius: 4px;
+  color: #e8d5b5;
+  text-align: center;
+}
+
+.quantity-input:focus {
+  outline: none;
+  border-color: #ffd700;
+}
+
 .train-button {
   width: 100%;
   padding: 0.8rem;
-  margin-top: 1rem;
   background: linear-gradient(to bottom, #8b4513, #5c2d0e);
   border: 1px solid #ffd700;
   border-radius: 4px;
@@ -175,7 +205,13 @@
   transition: all 0.3s ease;
 }
 
-.train-button:hover {
+.train-button:hover:not(:disabled) {
   background: linear-gradient(to bottom, #a0522d, #8b4513);
   transform: translateY(-2px);
+}
+
+.train-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
 }

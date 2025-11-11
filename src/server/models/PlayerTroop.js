@@ -1,5 +1,5 @@
-const { DataTypes } = require('sequelize');
-const sequelize = require('../config/database');
+import { DataTypes } from 'sequelize';
+import { sequelize } from '../config/database.js';
 
 const PlayerTroop = sequelize.define('PlayerTroop', {
   id: {
@@ -15,7 +15,7 @@ const PlayerTroop = sequelize.define('PlayerTroop', {
       key: 'id'
     }
   },
-  troopId: {
+  troop_id: {
     type: DataTypes.INTEGER,
     allowNull: false,
     references: {
@@ -23,23 +23,39 @@ const PlayerTroop = sequelize.define('PlayerTroop', {
       key: 'id'
     }
   },
-  quantita: {
+  quantity: {
     type: DataTypes.INTEGER,
     defaultValue: 0
   },
-  inAddestramento: {
+  in_training: {
     type: DataTypes.INTEGER,
     defaultValue: 0
   },
-  tempoInizioAddestramento: {
+  training_start_time: {
     type: DataTypes.DATE
   },
-  tempoFineAddestramento: {
+  training_end_time: {
     type: DataTypes.DATE
   }
 }, {
   tableName: 'player_troops',
-  timestamps: true
+  timestamps: false,
+  // Esclude esplicitamente il campo troopId che non esiste
+  defaultScope: {
+    attributes: { exclude: ['troopId'] }
+  }
 });
 
-module.exports = PlayerTroop;
+// Definizione delle associazioni
+PlayerTroop.associate = (models) => {
+  PlayerTroop.belongsTo(models.Player, {
+    foreignKey: 'player_id',
+    as: 'player'
+  });
+  PlayerTroop.belongsTo(models.Troop, {
+    foreignKey: 'troop_id',
+    as: 'troop'
+  });
+};
+
+export default PlayerTroop;

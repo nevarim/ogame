@@ -1,5 +1,5 @@
-const Resource = require('../models/Resource');
-const PlayerResource = require('../models/PlayerResource');
+import Resource from '../models/Resource.js';
+import PlayerResource from '../models/PlayerResource.js';
 
 const getResourcesMetadata = async (req, res) => {
   try {
@@ -77,12 +77,11 @@ const getPlayerResources = async (req, res) => {
       where: { player_id },
       include: [{
         model: Resource,
-        as: 'resource',
         attributes: ['name', 'description', 'imageUrl', 'type']
       }]
     });
     // Verifica se mancano delle risorse al giocatore
-    const playerResourceTypes = playerResources.map(pr => pr.resource?.type || null).filter(type => type !== null);
+    const playerResourceTypes = playerResources.map(pr => pr.Resource?.type || null).filter(type => type !== null);
     const missingResources = allResources.filter(resource => 
       !playerResourceTypes.includes(resource.type)
     );
@@ -93,7 +92,7 @@ const getPlayerResources = async (req, res) => {
         await PlayerResource.upsert({
           player_id,
           resource_id: resource.id,
-          quantita: 0,
+          quantita: 1000,
           produzione_oraria: resource.baseProduction,
           capacita_massima: resource.capacity,
           bonus_produzione: 0,
@@ -105,7 +104,6 @@ const getPlayerResources = async (req, res) => {
         where: { player_id },
         include: [{
           model: Resource,
-          as: 'resource',
           attributes: ['name', 'description', 'imageUrl', 'type']
         }]
       });
@@ -121,10 +119,10 @@ const getPlayerResources = async (req, res) => {
       bonus: pr.bonus_produzione,
       last_update: pr.ultimo_aggiornamento,
       resource: {
-        name: pr.resource?.name || 'Risorsa sconosciuta',
-        description: pr.resource?.description || 'Nessuna descrizione disponibile',
-        imageUrl: pr.resource?.imageUrl || '/images/unknown.svg',
-        type: pr.resource?.type || 'unknown'
+        name: pr.Resource?.name || 'Risorsa sconosciuta',
+        description: pr.Resource?.description || 'Nessuna descrizione disponibile',
+        imageUrl: pr.Resource?.imageUrl || '/images/unknown.svg',
+        type: pr.Resource?.type || 'unknown'
       }
     }));
 
@@ -143,7 +141,4 @@ const getPlayerResources = async (req, res) => {
   }
 };
 
-module.exports = {
-  getResourcesMetadata,
-  getPlayerResources
-};
+export { getResourcesMetadata, getPlayerResources };

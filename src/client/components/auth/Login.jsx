@@ -21,7 +21,7 @@ const Login = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const response = await fetch('/api/auth/login', {
+      const response = await fetch('http://localhost:3000/api/auth/login', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -32,7 +32,13 @@ const Login = () => {
       if (response.ok) {
         const data = await response.json();
         localStorage.setItem('token', data.token);
-        navigate('/dashboard');
+        
+        // Controlla se il player ha race_id 12 (nessuna razza selezionata)
+        if (data.player && data.player.race_id === 12) {
+          navigate('/race-selection');
+        } else {
+          navigate('/dashboard');
+        }
       } else {
         const errorData = await response.json();
         setError(errorData.message || 'Errore durante il login');

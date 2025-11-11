@@ -1,7 +1,8 @@
-const express = require('express');
+import express from 'express';
+import { getResourcesMetadata, getPlayerResources } from '../controllers/resourceController.js';
+import { verifyToken } from '../config/auth.js';
+
 const router = express.Router();
-const { getResourcesMetadata, getPlayerResources } = require('../controllers/resourceController');
-const { verifyToken } = require('../config/auth');
 
 // Endpoint protetto per ottenere i metadati delle risorse
 router.get('/metadata', verifyToken, getResourcesMetadata);
@@ -9,4 +10,4 @@ router.get('/metadata', verifyToken, getResourcesMetadata);
 // Endpoint protetto per ottenere le risorse del giocatore
 router.get('/player', verifyToken, getPlayerResources);
 
-module.exports = router;
+export default router;

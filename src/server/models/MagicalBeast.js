@@ -1,5 +1,5 @@
-const { DataTypes } = require('sequelize');
-const sequelize = require('../config/database');
+import { DataTypes } from 'sequelize';
+import { sequelize } from '../config/database.js';
 
 const MagicalBeast = sequelize.define('MagicalBeast', {
   id: {
@@ -78,6 +78,16 @@ MagicalBeast.associate = (models) => {
     foreignKey: 'beast_id',
     as: 'player_beasts'
   });
+  
+  MagicalBeast.hasMany(models.MagicalBeastsResourceCost, {
+    foreignKey: 'beast_id',
+    as: 'resourceCosts'
+  });
+  
+  MagicalBeast.hasMany(models.MagicalBeastsMaintenanceCost, {
+    foreignKey: 'beast_id',
+    as: 'maintenanceCosts'
+  });
 };
 
-module.exports = MagicalBeast;
+export default MagicalBeast;

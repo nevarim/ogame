@@ -1,5 +1,5 @@
-const { DataTypes } = require('sequelize');
-const sequelize = require('../config/database');
+import { DataTypes } from 'sequelize';
+import { sequelize } from '../config/database.js';
 
 const Troop = sequelize.define('Troop', {
   id: {
@@ -39,36 +39,30 @@ const Troop = sequelize.define('Troop', {
       carico: 0
     }
   },
-  abilitaSpeciali: {
+  abilita_speciali: {
     type: DataTypes.JSON,
     defaultValue: []
   },
-  requisitiRicerca: {
+  requisiti_ricerca: {
     type: DataTypes.JSON,
     defaultValue: []
   },
-  requisitiEdifici: {
+  requisiti_edifici: {
     type: DataTypes.JSON,
     defaultValue: []
+  },
+  tempo_addestramento: {
+    type: DataTypes.INTEGER,
+    defaultValue: 60,
+    comment: 'Tempo di addestramento in secondi'
   }
 }, {
   tableName: 'troops',
-  timestamps: true
+  timestamps: false
 });
 
 // Definizione delle relazioni
-Troop.associate = (models) => {
-  Troop.belongsTo(models.Race, {
-    foreignKey: 'race_id',
-    as: 'race'
-  });
-  
-  Troop.belongsToMany(models.Player, {
-    through: 'player_troops',
-    foreignKey: 'troopId',
-    as: 'players'
-  });
-};
+// Associate method moved to end of file
 
 // Funzione per inizializzare le truppe nel database
 Troop.initializeTroops = async () => {
@@ -2516,4 +2510,20 @@ Troop.initializeTroops = async () => {
   }
 };
 
-module.exports = Troop;
+// Definizione delle associazioni
+Troop.associate = (models) => {
+  Troop.belongsTo(models.Race, {
+    foreignKey: 'race_id',
+    as: 'race'
+  });
+  Troop.hasMany(models.PlayerTroop, {
+    foreignKey: 'troopId',
+    as: 'playerTroops'
+  });
+  Troop.hasMany(models.TroopTrainingCost, {
+    foreignKey: 'troop_id',
+    as: 'trainingCosts'
+  });
+};
+
+export default Troop;

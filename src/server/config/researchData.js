@@ -435,4 +435,4 @@ const researchData = {
   }
 };
 
-module.exports = researchData;
+export default researchData;

@@ -1,4 +1,4 @@
-import { sequelize } from '../config/database.js';
+import { sequelize, DataTypes } from '../config/database.js';
 
 const Player = sequelize.define('Player', {
   id: {
@@ -24,7 +24,7 @@ const Player = sequelize.define('Player', {
   race_id: {
     type: DataTypes.INTEGER,
     allowNull: false,
-    defaultValue: 1,
+    defaultValue: 0,
     references: {
       model: 'races',
       key: 'id'
@@ -80,6 +80,10 @@ Player.associate = (models) => {
   Player.hasMany(models.PlayerTroop, {
     foreignKey: 'player_id',
     as: 'troops'
+  });
+  Player.hasOne(models.Leaderboard, {
+    foreignKey: 'player_id',
+    as: 'leaderboard'
   });
 };
 

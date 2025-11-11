@@ -1,5 +1,5 @@
-const Resource = require('../models/Resource');
-const PlayerResource = require('../models/PlayerResource');
+import Resource from '../models/Resource.js';
+import PlayerResource from '../models/PlayerResource.js';
 
 class ResourceService {
   static async initializePlayerResources() {
@@ -12,7 +12,7 @@ class ResourceService {
       const existingResourceIds = new Set(playerResources.map(pr => pr.resource_id));
       // Valori iniziali per le risorse
       const initialValues = {
-        quantita: 100,
+        quantita: 1000,
         produzione_oraria: 10,
         capacita_massima: 1000,
         bonus_produzione: 0,
@@ -35,4 +35,4 @@ class ResourceService {
   }
 }
 
-module.exports = ResourceService;
+export default ResourceService;

@@ -37,10 +37,35 @@
   padding: 20px;
 }
 
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
 .game-header h1 {
   font-size: 2.5em;
   color: #ffd700;
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  margin: 0;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+@media (max-width: 768px) {
+  .header-content {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .game-header h1 {
+    font-size: 2em;
+  }
 }
 
 .resources-bar {
@@ -48,6 +73,222 @@
   flex-wrap: wrap;
   gap: 15px;
   justify-content: center;
+  animation: slideInFromTop 0.6s ease-out;
+}
+
+/* Animazioni per sezioni */
+.fade-in {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+.slide-in-left {
+  animation: slideInFromLeft 0.5s ease-out;
+}
+
+.slide-in-right {
+  animation: slideInFromRight 0.5s ease-out;
+}
+
+.scale-in {
+  animation: scaleIn 0.4s ease-out;
+}
+
+/* Transizioni fluide per cambio sezione */
+.main-content {
+  position: relative;
+  overflow: hidden;
+}
+
+.main-content section {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: sectionEnter 0.4s ease-out forwards;
+}
+
+.main-content section.fade-in {
+  animation: sectionEnter 0.4s ease-out forwards;
+}
+
+/* Hover effects migliorati */
+.nav-button {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(255, 215, 0, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 215, 0, 0.03) 0%, transparent 50%);
+  pointer-events: none;
+  border-radius: 12px;
+}
+
+/* Keyframes per animazioni */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInFromTop {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes sectionEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes staggerFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.8;
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(0, 212, 255, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.6);
+  }
+}
+
+/* Responsive animations */
+@media (max-width: 768px) {
+  .fade-in,
+  .slide-in-left,
+  .slide-in-right,
+  .scale-in {
+    animation-duration: 0.3s;
+  }
+  
+  .buildings-grid .building-card,
+  .troops-grid .troop-card {
+    animation-delay: 0.05s;
+  }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .fade-in,
+  .slide-in-left,
+  .slide-in-right,
+  .scale-in,
+  .nav-button,
+  .buildings-grid .building-card,
+  .troops-grid .troop-card {
+    animation: none;
+    transition: none;
+  }
+  
+  .nav-button:hover {
+     transform: none;
+   }
+ }
+
+.nav-button:hover::before {
+  left: 100%;
+}
+
+.nav-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 212, 255, 0.3);
+}
+
+/* Stagger animations per cards */
+.buildings-grid .building-card,
+.troops-grid .troop-card {
+  animation: staggerFadeIn 0.6s ease-out both;
+}
+
+.buildings-grid .building-card:nth-child(1) { animation-delay: 0.1s; }
+.buildings-grid .building-card:nth-child(2) { animation-delay: 0.2s; }
+.buildings-grid .building-card:nth-child(3) { animation-delay: 0.3s; }
+.buildings-grid .building-card:nth-child(4) { animation-delay: 0.4s; }
+.buildings-grid .building-card:nth-child(5) { animation-delay: 0.5s; }
+.buildings-grid .building-card:nth-child(6) { animation-delay: 0.6s; }
+
+.troops-grid .troop-card:nth-child(1) { animation-delay: 0.1s; }
+.troops-grid .troop-card:nth-child(2) { animation-delay: 0.2s; }
+.troops-grid .troop-card:nth-child(3) { animation-delay: 0.3s; }
+.troops-grid .troop-card:nth-child(4) { animation-delay: 0.4s; }
+.troops-grid .troop-card:nth-child(5) { animation-delay: 0.5s; }
+.troops-grid .troop-card:nth-child(6) { animation-delay: 0.6s;
   padding: 15px;
   background: rgba(43, 43, 43, 0.8);
   border-radius: 8px;
@@ -291,6 +532,70 @@
   height: 80%;
 }
 
+.nav-button.admin {
+  background: linear-gradient(135deg, #8e44ad 0%, #9b59b6 100%);
+  border-color: #9b59b6;
+  color: #fff;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.nav-button.admin:hover {
+  background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+  border-color: #e74c3c;
+  box-shadow: 
+    0 0 20px rgba(155, 89, 182, 0.4),
+    inset 0 0 15px rgba(255, 255, 255, 0.1);
+  transform: translateX(12px) scale(1.02);
+}
+
+/* Stili specifici per i pulsanti della chat */
+.nav-button.alliance-chat {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  border-color: #e94560;
+  color: #e94560;
+}
+
+.nav-button.alliance-chat:hover,
+.nav-button.alliance-chat.active {
+  background: linear-gradient(135deg, #e94560 0%, #d63851 100%);
+  border-color: #e94560;
+  color: #ffffff;
+  box-shadow: 
+    0 0 20px rgba(233, 69, 96, 0.4),
+    inset 0 0 15px rgba(255, 255, 255, 0.1);
+}
+
+.nav-button.private-messages {
+  background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+  border-color: #4a90e2;
+  color: #4a90e2;
+}
+
+.nav-button.private-messages:hover,
+.nav-button.private-messages.active {
+  background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+  border-color: #4a90e2;
+  color: #ffffff;
+  box-shadow: 
+    0 0 20px rgba(74, 144, 226, 0.4),
+    inset 0 0 15px rgba(255, 255, 255, 0.1);
+}
+
+.nav-button.leaderboards {
+  background: linear-gradient(45deg, #ffd700, #ffed4e);
+  border-color: #ffd700;
+  color: #1a1a2e;
+  font-weight: 600;
+}
+
+.nav-button.leaderboards:hover {
+  background: linear-gradient(45deg, #ffed4e, #fff176);
+  border-color: #ffed4e;
+  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+  transform: translateY(-2px);
+}
+
 .main-content {
   flex: 1 1 auto;
   padding: 20px;
@@ -351,4 +656,56 @@
   background: rgba(255, 0, 0, 0.1);
   border: 1px solid rgba(255, 0, 0, 0.3);
   color: #ff6b6b;
+}
+
+/* Sezioni del gioco */
+section {
+  padding: 20px;
+  margin: 20px 0;
+}
+
+section h2 {
+  color: #ffd700;
+  font-size: 2rem;
+  margin-bottom: 20px;
+  text-align: center;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Griglie */
+.buildings-grid,
+.troops-grid,
+.research-grid,
+.magical-beasts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+  padding: 20px 0;
+}
+
+/* Stili specifici per magical beasts */
+.magical-beasts-section {
+  background: rgba(42, 24, 16, 0.3);
+  border: 2px solid var(--card-border);
+  border-radius: 12px;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.3);
+}
+
+.magical-beasts-grid {
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .buildings-grid,
+  .troops-grid,
+  .research-grid,
+  .magical-beasts-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  
+  .magical-beasts-grid {
+    grid-template-columns: 1fr;
+  }
 }

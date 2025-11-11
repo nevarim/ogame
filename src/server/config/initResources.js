@@ -1,7 +1,11 @@
-const sequelize = require('./database');
-const Resource = require('../models/Resource');
-const fs = require('fs');
-const path = require('path');
+import { sequelize } from './database.js';
+import Resource from '../models/Resource.js';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 async function initializeResources() {
   try {
@@ -28,13 +32,4 @@ async function initializeResources() {
   }
 }
 
-module.exports = initializeResources;
-// Leggi il file SQL
-const sqlPath = path.join(__dirname, 'inserts', 'init_resources.sql');
-const sqlContent = fs.readFileSync(sqlPath, 'utf8');
-
-// Esegui lo script SQL
-await sequelize.query(sqlContent, {
-  type: sequelize.QueryTypes.INSERT
-});
-console.log('Risorse inizializzate con successo dal file SQL');
+export default initializeResources;

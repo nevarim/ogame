@@ -5,8 +5,10 @@ import Resource from '../models/Resource.js';
 import PlayerResource from '../models/PlayerResource.js';
 import PlayerBuilding from '../models/PlayerBuilding.js';
 import initializeResources from './initResources.js';
-import initializeBuildings from '../models/initBuildings.js';
-import sequelize from './database.js';
+import { initializeBuildings } from './initBuildings.js';
+import { initializeResearches } from './initResearches.js';
+import { sequelize } from './database.js';
+import MarketService from '../services/marketService.js';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { dirname } from 'path';
@@ -56,6 +58,10 @@ async function initializeDatabase() {
     // Inizializza gli edifici nel database
     await initializeBuildings();
     console.log('Edifici inizializzati con successo');
+
+    // Inizializza le ricerche nel database
+    await initializeResearches();
+    console.log('Ricerche inizializzate con successo');
     // Verifica se l'utente admin esiste già
     let adminUser = await Player.findOne({
       where: {
@@ -124,6 +130,12 @@ async function initializeDatabase() {
       );
       console.log('Utente admin creato con successo');
     }
+    
+    console.log('Database inizializzato con successo');
+    
+    // Avvia il servizio di pulizia automatica del mercato
+    MarketService.startCleanupScheduler();
+    
   } catch (error) {
     console.error('Errore durante l\'inizializzazione del database:', error);
   }

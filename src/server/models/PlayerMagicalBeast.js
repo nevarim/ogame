@@ -1,5 +1,5 @@
-const { DataTypes } = require('sequelize');
-const sequelize = require('../config/database');
+import { DataTypes } from 'sequelize';
+import { sequelize } from '../config/database.js';
 
 const PlayerMagicalBeast = sequelize.define('PlayerMagicalBeast', {
   id: {
@@ -69,4 +69,4 @@ PlayerMagicalBeast.associate = (models) => {
   });
 };
 
-module.exports = PlayerMagicalBeast;
+export default PlayerMagicalBeast;

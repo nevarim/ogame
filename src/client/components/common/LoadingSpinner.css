@@ -1,0 +1,324 @@
+/* Stili per LoadingSpinner */
+
+.loading-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(2px);
+  z-index: 1000;
+}
+
+.loading-fullscreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(5px);
+  z-index: 9999;
+}
+
+.loading-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.loading-text {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+  animation: pulse-text 2s ease-in-out infinite;
+}
+
+/* Dimensioni */
+.loading-small {
+  width: 20px;
+  height: 20px;
+}
+
+.loading-medium {
+  width: 40px;
+  height: 40px;
+}
+
+.loading-large {
+  width: 60px;
+  height: 60px;
+}
+
+/* Colori */
+.loading-primary .spinner-ring,
+.loading-primary .dot,
+.loading-primary .pulse-ring,
+.loading-primary .bar,
+.loading-primary .orbit-ring {
+  border-color: #00d4ff;
+  background-color: #00d4ff;
+}
+
+.loading-secondary .spinner-ring,
+.loading-secondary .dot,
+.loading-secondary .pulse-ring,
+.loading-secondary .bar,
+.loading-secondary .orbit-ring {
+  border-color: #6c757d;
+  background-color: #6c757d;
+}
+
+.loading-success .spinner-ring,
+.loading-success .dot,
+.loading-success .pulse-ring,
+.loading-success .bar,
+.loading-success .orbit-ring {
+  border-color: #4CAF50;
+  background-color: #4CAF50;
+}
+
+.loading-warning .spinner-ring,
+.loading-warning .dot,
+.loading-warning .pulse-ring,
+.loading-warning .bar,
+.loading-warning .orbit-ring {
+  border-color: #ff9800;
+  background-color: #ff9800;
+}
+
+.loading-error .spinner-ring,
+.loading-error .dot,
+.loading-error .pulse-ring,
+.loading-error .bar,
+.loading-error .orbit-ring {
+  border-color: #f44336;
+  background-color: #f44336;
+}
+
+/* Spinner classico */
+.loading-spinner {
+  position: relative;
+}
+
+.spinner-ring {
+  width: 100%;
+  height: 100%;
+  border: 3px solid transparent;
+  border-top: 3px solid #00d4ff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Dots loader */
+.loading-dots {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.loading-dots .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #00d4ff;
+  animation: dot-bounce 1.4s ease-in-out infinite both;
+}
+
+.loading-dots .dot:nth-child(1) { animation-delay: -0.32s; }
+.loading-dots .dot:nth-child(2) { animation-delay: -0.16s; }
+.loading-dots .dot:nth-child(3) { animation-delay: 0s; }
+
+/* Pulse loader */
+.loading-pulse {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pulse-ring {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 2px solid #00d4ff;
+  border-radius: 50%;
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+.pulse-ring:nth-child(1) { animation-delay: 0s; }
+.pulse-ring:nth-child(2) { animation-delay: 0.7s; }
+.pulse-ring:nth-child(3) { animation-delay: 1.4s; }
+
+/* Bars loader */
+.loading-bars {
+  display: flex;
+  gap: 3px;
+  align-items: end;
+  height: 100%;
+}
+
+.loading-bars .bar {
+  width: 4px;
+  background-color: #00d4ff;
+  border-radius: 2px;
+  animation: bar-scale 1.2s ease-in-out infinite;
+}
+
+.loading-bars .bar:nth-child(1) { animation-delay: 0s; }
+.loading-bars .bar:nth-child(2) { animation-delay: 0.1s; }
+.loading-bars .bar:nth-child(3) { animation-delay: 0.2s; }
+.loading-bars .bar:nth-child(4) { animation-delay: 0.3s; }
+.loading-bars .bar:nth-child(5) { animation-delay: 0.4s; }
+
+/* Orbit loader */
+.loading-orbit {
+  position: relative;
+}
+
+.orbit-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  background-color: #00d4ff;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.orbit-ring {
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  border-radius: 50%;
+  position: relative;
+  animation: spin 2s linear infinite;
+}
+
+.orbit-dot {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  background-color: #00d4ff;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+}
+
+/* Animazioni */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes dot-bounce {
+  0%, 80%, 100% {
+    transform: scale(0);
+    opacity: 0.5;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes bar-scale {
+  0%, 40%, 100% {
+    transform: scaleY(0.4);
+  }
+  20% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.2);
+    opacity: 0.7;
+  }
+}
+
+@keyframes pulse-text {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .loading-large {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .loading-text {
+    font-size: 13px;
+  }
+}
+
+/* Accessibilità */
+@media (prefers-reduced-motion: reduce) {
+  .loading-element,
+  .spinner-ring,
+  .dot,
+  .pulse-ring,
+  .bar,
+  .orbit-ring,
+  .orbit-center,
+  .orbit-dot {
+    animation-duration: 3s;
+  }
+}
+
+/* Effetti di glow per tema scuro */
+.loading-primary .spinner-ring,
+.loading-primary .orbit-dot {
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+}
+
+.loading-success .spinner-ring,
+.loading-success .orbit-dot {
+  box-shadow: 0 0 10px rgba(76, 175, 80, 0.3);
+}
+
+.loading-error .spinner-ring,
+.loading-error .orbit-dot {
+  box-shadow: 0 0 10px rgba(244, 67, 54, 0.3);
+}
+
+.loading-warning .spinner-ring,
+.loading-warning .orbit-dot {
+  box-shadow: 0 0 10px rgba(255, 152, 0, 0.3);
+}

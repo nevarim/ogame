@@ -1,5 +1,5 @@
-const sequelize = require('../config/database');
-const { DataTypes } = require('sequelize');
+import { DataTypes } from 'sequelize';
+import { sequelize } from '../config/database.js';
 
 const Building = sequelize.define('Building', {
   id: {
@@ -50,7 +50,7 @@ const Building = sequelize.define('Building', {
   },
   build_time: {
     type: DataTypes.INTEGER,
-    defaultValue: 0
+    defaultValue: 300
   },
   status: {
     type: DataTypes.ENUM('active', 'inactive', 'under_construction'),
@@ -74,9 +74,9 @@ Building.associate = (models) => {
     as: 'race'
   });
   Building.hasMany(models.PlayerBuilding, {
-    foreignKey: 'buildingId',
+    foreignKey: 'building_id',
     as: 'playerBuildings'
   });
 };
 
-module.exports = Building;
+export default Building;
